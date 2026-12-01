@@ -1,4 +1,4 @@
 interface:
   display_name: "Build Project Map"
-  short_description: "Map project files, entry points and coverage"
-  default_prompt: "Use $build-project-map. Map this project folder and its linked documents. Show the entry points and explain which locations you could inspect."
+  short_description: "Map local and cloud sources with verification dates"
+  default_prompt: "Use $build-project-map. Map the project folder and its in-scope cloud sources. Show the entry points, what you verified and when each source was last checked."

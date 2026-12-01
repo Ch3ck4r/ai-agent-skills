@@ -14,10 +14,9 @@ Two kinds of column live in the CSV, and the distinction matters:
   judgement columns family, notes
                     Written by a person or a model. Never derived here.
 
-The inventory hash covers ONLY path and content hash. That is deliberate:
-adding a semantic label to a row must not make the map look stale, and
-touching a file without changing its content is not drift. The hash answers
-exactly one question — has the file set changed? — and nothing else.
+Local inventories keep their original CSV and digest. Mixed inventories append
+cloud evidence columns and fold provider observations into the digest. Human
+labels and the date on which the same evidence was observed are excluded.
 
 Usage
 -----
@@ -25,9 +24,9 @@ Usage
     python inventory.py check --root .
     python inventory.py hash --inventory PROJECT_INVENTORY.csv
 
-Without --out, --tree-out or --inventory, build and check use PROJECT_INVENTORY.csv and
-PROJECT_HIERARCHY.txt in the project root given by --root, whatever the working directory.
-Exit codes for `check`: 0 = unchanged, 1 = drift detected, 2 = error.
+Default build outputs and the check inventory belong to --root, even from another directory.
+Check exits with 0 for unchanged, 1 for drift, 2 for an error, or 3 for
+incomplete cloud verification with no detected drift.
 """
 
 from __future__ import annotations
@@ -40,12 +39,16 @@ import io
 import os
 import signal
 import sys
+import tempfile
 import unicodedata
 from collections import Counter
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-SCRIPT_VERSION = "2"
+import cloud_sources as cloud
+
+SCRIPT_VERSION = "3"
 
 MACHINE_FIELDS = ["path", "kind", "area", "size_bytes", "modified", "sha256"]
 JUDGEMENT_FIELDS = ["family", "notes"]
@@ -127,18 +130,16 @@ def walk(root: Path, patterns: list[str], hash_files: bool, area_depth: int):
 
         kept = []
         for d in sorted(dirnames):
-            d = npath(d)
-            rel_child = f"{rel_dir}/{d}" if rel_dir else d
-            if is_excluded(d, rel_child, patterns):
+            rel_child = npath(f"{rel_dir}/{d}" if rel_dir else d)
+            if is_excluded(npath(d), rel_child, patterns):
                 continue
             kept.append(d)
             folders.append(rel_child)
         dirnames[:] = kept
 
         for f in sorted(filenames):
-            f = npath(f)
-            rel_file = f"{rel_dir}/{f}" if rel_dir else f
-            if is_excluded(f, rel_file, patterns):
+            rel_file = npath(f"{rel_dir}/{f}" if rel_dir else f)
+            if is_excluded(npath(f), rel_file, patterns):
                 continue
             full = current / f
             try:
@@ -167,26 +168,27 @@ def walk(root: Path, patterns: list[str], hash_files: bool, area_depth: int):
 def render_csv(rows: list[dict]) -> str:
     """Byte-stable CSV: fixed columns, sorted rows, LF newlines."""
     buf = io.StringIO(newline="")
-    writer = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n",
+    fields = FIELDS + cloud.CLOUD_FIELDS if any(r.get("source") for r in rows) else FIELDS
+    writer = csv.DictWriter(buf, fieldnames=fields, lineterminator="\n",
                             extrasaction="ignore")
     writer.writeheader()
     for row in rows:
-        writer.writerow({k: row.get(k, "") for k in FIELDS})
+        writer.writerow(row)
     return buf.getvalue()
 
 
 def rows_hash(rows: list[dict]) -> str:
-    """Hash over identity + content only.
+    """Keep the v2 local digest and extend it with recorded cloud evidence."""
+    local = sorted((r for r in rows if not r.get("source")), key=lambda r: npath(r["path"]))
+    parts = [f"{npath(r['path'])}\x1f{signature(r)}" for r in local]
+    digest = hashlib.sha256("\x1e".join(parts).encode("utf-8")).hexdigest()
+    return cloud.extend_hash(digest, [r for r in rows if r.get("source")])
 
-    Judgement columns, mtime, and size are excluded: a semantic label added by
-    hand must not register as drift, and a touched-but-unchanged file is not a
-    change. Falls back to size + mtime for rows built with --no-hash.
-    """
-    parts = []
-    for row in sorted(rows, key=lambda r: npath(r["path"])):
-        content = row.get("sha256") or f"{row.get('size_bytes', '')}|{row.get('modified', '')}"
-        parts.append(f"{npath(row['path'])}\x1f{content}")
-    return hashlib.sha256("\x1e".join(parts).encode("utf-8")).hexdigest()
+
+def signature(row):
+    if row.get("source"):
+        return cloud.fingerprint(row)
+    return row.get("sha256") or f"{row.get('size_bytes', '')}|{row.get('modified', '')}"
 
 
 def render_tree(rows, folders, root_label: str, collapse_threshold: int):
@@ -240,33 +242,97 @@ def render_tree(rows, folders, root_label: str, collapse_threshold: int):
 
 
 def read_inventory(path: Path) -> list[dict]:
-    with path.open(newline="", encoding="utf-8") as fh:
-        return list(csv.DictReader(fh))
+    with path.open(newline="", encoding="utf-8-sig") as fh:
+        reader = csv.DictReader(fh)
+        names = reader.fieldnames or []
+        columns = set(names)
+        if len(columns) != len(names) or columns not in (set(FIELDS), set(FIELDS + cloud.CLOUD_FIELDS)):
+            raise ValueError(f"{path}: custom inventory schema; retain it and build to a fresh --out for migration")
+        rows = list(reader)
+    if any(None in r or None in r.values() or not r["path"] for r in rows):
+        raise ValueError(f"{path}: malformed inventory row")
+    for row in rows:
+        if not row.get("source"):
+            row["path"] = npath(row["path"])
+    keys = {cloud.identity(r) for r in rows}
+    if len(keys) != len(rows) or any(source and (source, "") not in keys for source, item in keys):
+        raise ValueError(f"{path}: duplicate identities or missing cloud root")
+    return rows
+
+
+def scan_patterns(args, root, *outputs):
+    patterns = DEFAULT_EXCLUDES + list(args.exclude) + SELF_OUTPUTS
+    for name in (*outputs, args.cloud):
+        if name and Path(name).resolve().is_relative_to(root):
+            patterns.append(npath(Path(name).resolve().relative_to(root).as_posix()))
+    return patterns
+
+
+def write_atomic(path, content):
+    temp = tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="",
+                                       dir=path.parent, suffix=".tmp", delete=False)
+    temp_path = Path(temp.name)
+    try:
+        with temp:
+            temp.write(content)
+        temp_path.replace(path)
+    finally:
+        temp_path.unlink(missing_ok=True)
+
+
+@contextmanager
+def writer_lock(path):
+    """Serialise local builders targeting the same CSV, including partial refreshes."""
+    key = hashlib.sha256(os.fsencode(os.path.normcase(str(path.resolve())))).hexdigest()
+    lock = Path(tempfile.gettempdir()) / f"build-project-map-{key}.lock"
+    with lock.open("a+b") as stream:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                if stream.tell() == 0:
+                    stream.write(b"\0")
+                    stream.flush()
+                stream.seek(0)
+                msvcrt.locking(stream.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(stream, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as exc:
+            raise OSError(f"cannot acquire the inventory write lock for {path}; retry the build") from exc
+        yield
 
 
 def cmd_build(args) -> int:
     root = Path(args.root).resolve()
     if not root.is_dir():
-        print(f"error: {root} is not a directory", file=sys.stderr)
-        return 2
+        raise ValueError(f"{root} is not a directory")
 
-    # Default outputs belong to the project root, never to the working directory.
     out_path = Path(args.out) if args.out else root / "PROJECT_INVENTORY.csv"
-    tree_out = None if args.tree_out == "" else (
-        Path(args.tree_out) if args.tree_out else root / "PROJECT_HIERARCHY.txt")
+    tree_path = root / "PROJECT_HIERARCHY.txt"
+    if args.tree_out is not None:
+        tree_path = Path(args.tree_out) if args.tree_out else None
+    with writer_lock(out_path):
+        return build_inventory(args, root, out_path, tree_path)
 
-    patterns = DEFAULT_EXCLUDES + list(args.exclude) + SELF_OUTPUTS
-    if tree_out:
-        patterns.append(tree_out.name)
 
-    rows, folders = walk(root, patterns, not args.no_hash, args.area_depth)
-
-    # Carry judgement columns forward from a previous inventory, matched by path.
-    if out_path.is_file() and not args.reset_judgements:
-        prev = {npath(r["path"]): r for r in read_inventory(out_path)}
+def build_inventory(args, root, out_path, tree_path) -> int:
+    targets = [Path(p).resolve() for p in (out_path, tree_path, args.cloud) if p]
+    if len(targets) != len(set(targets)):
+        raise ValueError("inventory, hierarchy and observation input need distinct paths")
+    previous = read_inventory(out_path) if out_path.is_file() else []
+    cloud_rows, unverified = cloud.merge(previous, args.cloud, args.remove_source)
+    patterns = scan_patterns(args, root, out_path, tree_path)
+    local, folders = walk(root, patterns, not args.no_hash, args.area_depth)
+    rows = local + cloud_rows
+    if args.reset_judgements:
+        for row in rows:
+            for field in JUDGEMENT_FIELDS:
+                row[field] = ""
+    elif previous:
+        prev = {cloud.identity(r): r for r in previous}
         carried = 0
         for row in rows:
-            old = prev.get(row["path"])
+            old = prev.get(cloud.identity(row))
             if not old:
                 continue
             for field in JUDGEMENT_FIELDS:
@@ -276,29 +342,35 @@ def cmd_build(args) -> int:
         if carried:
             print(f"carried over:     {carried} judgement values from the previous inventory")
 
-    out_path.write_text(render_csv(rows), encoding="utf-8", newline="")
-
-    depth = max((r["path"].count("/") for r in rows), default=0)
-    tree, n_collapsed = render_tree(rows, folders, args.root_label or root.name,
+    depth = max((r["path"].count("/") for r in local), default=0)
+    tree, n_collapsed = render_tree(local, folders, args.root_label or root.name,
                                     args.collapse_threshold)
-    if tree_out:
-        tree_out.write_text(tree + "\n", encoding="utf-8", newline="")
+    if tree_path:
+        write_atomic(tree_path, tree + "\n")
+    write_atomic(out_path, render_csv(rows))
 
     tree_lines = len(tree.splitlines())
     fits = tree_lines <= args.tree_line_budget and depth <= args.max_depth
 
-    print(f"files:            {len(rows)}")
+    print(f"files:            {len(local)}")
     print(f"folders:          {len(folders)}")
     print(f"max depth:        {depth}")
     print(f"collapsed areas:  {n_collapsed}")
     print(f"tree lines:       {tree_lines} (budget {args.tree_line_budget})")
     print(f"inventory_hash:   {rows_hash(rows)}")
-    print(f"hash method:      sha256 over path+content (inventory.py v{SCRIPT_VERSION})")
+    if cloud_rows:
+        sources = sum(not r["item_id"] for r in cloud_rows)
+        print(f"cloud sources:    {sources} ({len(cloud_rows) - sources} known items)")
+        print("limited or cached sources: " + (", ".join(unverified) or "none"))
+        print(f"hash method:      local file state and cloud observations (inventory.py v{SCRIPT_VERSION})")
+    else:
+        print("hash method:      sha256 over path+content (inventory.py v2 local format)")
     print(f"area depth:       {args.area_depth}")
-    print(f"verified:         {datetime.now(timezone.utc).strftime('%Y-%m-%d')}")
+    scan_date = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    print(f"local scan:       {scan_date}" if cloud_rows else f"verified:         {scan_date}")
     print(f"written:          {out_path}")
-    if tree_out:
-        print(f"tree written:     {tree_out}")
+    if tree_path:
+        print(f"tree written:     {tree_path}")
     print("scale decision:   " + ("include the full tree in the map" if fits
           else "summarise further; full enumeration stays in the sidecar"))
     return 0
@@ -306,25 +378,27 @@ def cmd_build(args) -> int:
 
 def cmd_check(args) -> int:
     root = Path(args.root).resolve()
+    if not root.is_dir():
+        raise ValueError(f"{root} is not a directory")
     inv_path = Path(args.inventory) if args.inventory else root / "PROJECT_INVENTORY.csv"
     if not inv_path.is_file():
         print(f"error: no inventory at {inv_path}", file=sys.stderr)
         return 2
 
     old_rows = read_inventory(inv_path)
-    old = {npath(r["path"]): r for r in old_rows}
-    had_hashes = any(r.get("sha256") for r in old_rows)
-
-    patterns = DEFAULT_EXCLUDES + list(args.exclude) + SELF_OUTPUTS
-    new_rows, _ = walk(root, patterns, had_hashes, args.area_depth)
-    new = {npath(r["path"]): r for r in new_rows}
+    old = {cloud.identity(r): r for r in old_rows}
+    had_hashes = any(r["sha256"] for r in old_rows if not r.get("source"))
+    patterns = scan_patterns(args, root, inv_path, args.map)
+    local, _ = walk(root, patterns, had_hashes, args.area_depth)
+    cloud_rows, unverified = cloud.merge(old_rows, args.cloud, args.remove_source)
+    new_rows = local + cloud_rows
+    new = {cloud.identity(r): r for r in new_rows}
 
     added = sorted(set(new) - set(old))
     removed = sorted(set(old) - set(new))
     changed = sorted(
         p for p in set(old) & set(new)
-        if (had_hashes and old[p].get("sha256") != new[p]["sha256"])
-        or (not had_hashes and old[p].get("size_bytes") != new[p]["size_bytes"])
+        if signature(old[p]) != signature(new[p])
     )
 
     recorded = rows_hash(old_rows)
@@ -332,7 +406,19 @@ def cmd_check(args) -> int:
 
     print(f"recorded_hash:    {recorded}")
     print(f"current_hash:     {current}")
-    print("status:           " + ("CURRENT" if recorded == current else "STALE"))
+    map_path = Path(args.map) if args.map else inv_path.with_name("PROJECT_MAP.md")
+    map_expected = args.map or cloud_rows or any(r.get("source") for r in old_rows)
+    map_ok = cloud.map_matches(map_path, old_rows) if map_path.is_file() else not map_expected
+    stale = recorded != current or not map_ok
+    if not map_ok:
+        print("map:              missing map or cloud source table differs from the saved inventory")
+    if unverified:
+        print("limited or cached sources: " + ", ".join(unverified))
+    for row in cloud_rows:
+        if not row["item_id"]:
+            print(f"cloud evidence:   {row['source']} as of {row['observed_on']} ({row['verification']})")
+    status = "STALE" if stale else ("PARTIAL" if unverified else "CURRENT")
+    print(f"status:           {status}")
     print(f"added:            {len(added)}")
     print(f"removed:          {len(removed)}")
     print(f"modified:         {len(changed)}")
@@ -346,11 +432,13 @@ def cmd_check(args) -> int:
 
     for label, items in (("+ added", added), ("- removed", removed), ("~ modified", changed)):
         for p in items[: args.limit]:
-            print(f"{label}: {p}")
+            source, item = p
+            shown = f"{source}/{item or '(scope)'}" if source else item
+            print(f"{label}: {shown}")
         if len(items) > args.limit:
             print(f"{label}: ... and {len(items) - args.limit} more")
 
-    return 0 if recorded == current else 1
+    return 1 if stale else (3 if unverified else 0)
 
 
 def cmd_hash(args) -> int:
@@ -359,6 +447,13 @@ def cmd_hash(args) -> int:
         print(f"error: no inventory at {inv_path}", file=sys.stderr)
         return 2
     print(rows_hash(read_inventory(inv_path)))
+    return 0
+
+
+def cmd_sources(args) -> int:
+    table = cloud.source_table(read_inventory(Path(args.inventory)))
+    if table:
+        print(table)
     return 0
 
 
@@ -371,17 +466,18 @@ def main() -> int:
     common.add_argument("--root", default=".", help="project root (default: current directory)")
     common.add_argument("--exclude", action="append", default=[],
                         help="additional glob or folder to exclude; repeatable")
+    common.add_argument("--cloud", help="JSON observations from this run; see references/cloud-sources.md")
+    common.add_argument("--remove-source", action="append", default=[], metavar="KEY",
+                        help="explicitly take this cloud source out of inventory scope")
     common.add_argument("--area-depth", type=int, default=1,
                         help="path segments used as the grouping key (default 1; use 2 "
                              "where the meaningful split is one level down, e.g. "
                              "Daten/roh vs Daten/ausgewertet)")
 
     b = sub.add_parser("build", parents=[common], help="write PROJECT_INVENTORY.csv")
-    b.add_argument("--out", default=None,
-                   help="inventory CSV (default: PROJECT_INVENTORY.csv in --root)")
-    b.add_argument("--tree-out", default=None,
-                   help="where to write the indented hierarchy, a scratch file for the map "
-                        "(default: PROJECT_HIERARCHY.txt in --root; \"\" writes none)")
+    b.add_argument("--out", help="inventory CSV (default: PROJECT_INVENTORY.csv in --root)")
+    b.add_argument("--tree-out", help="hierarchy file (default: PROJECT_HIERARCHY.txt in --root; "
+                                      "an empty string disables it)")
     b.add_argument("--root-label", default=None, help="portable root name used in the tree")
     b.add_argument("--no-hash", action="store_true",
                    help="skip content hashing (faster, weaker drift detection)")
@@ -396,8 +492,8 @@ def main() -> int:
     b.set_defaults(func=cmd_build)
 
     c = sub.add_parser("check", parents=[common], help="compare project against an inventory")
-    c.add_argument("--inventory", default=None,
-                   help="inventory to compare against (default: PROJECT_INVENTORY.csv in --root)")
+    c.add_argument("--inventory", help="saved CSV (default: PROJECT_INVENTORY.csv in --root)")
+    c.add_argument("--map", help="map to verify (default: PROJECT_MAP.md beside the inventory)")
     c.add_argument("--limit", type=int, default=20, help="max paths listed per drift category")
     c.set_defaults(func=cmd_check)
 
@@ -405,8 +501,16 @@ def main() -> int:
     h.add_argument("--inventory", default="PROJECT_INVENTORY.csv")
     h.set_defaults(func=cmd_hash)
 
+    s = sub.add_parser("sources", help="print the Markdown cloud source table for the map")
+    s.add_argument("--inventory", default="PROJECT_INVENTORY.csv")
+    s.set_defaults(func=cmd_sources)
+
     args = parser.parse_args()
-    return args.func(args)
+    try:
+        return args.func(args)
+    except (OSError, ValueError, csv.Error) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
 
 if __name__ == "__main__":
