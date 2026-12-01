@@ -124,4 +124,6 @@ Check that every topic has a visible chapter anchor in the finished guide:
 python check_coverage.py --contract coverage.json --document guide.docx
 ```
 
+Word and ODT documents are read through `office_text.py`, which must sit next to the checker. It reads the current view: text deleted under tracked changes, comments and field codes do not count as anchors, pending insertions do.
+
 The checker validates IDs, evidence references, assessment references, confirmation state, and chapter-anchor presence. It cannot prove that a chapter is pedagogically sufficient or factually correct; source, number, and layout checks remain separate.

@@ -11,12 +11,18 @@ Seed a draft from one or more readable papers::
 
     python check_completeness.py --exam paper.pdf --write-contract contract.json
 
+An existing contract file is never replaced silently: --write-contract refuses a
+file that exists unless --overwrite is given, and it writes through a temporary
+file.
+
 Verify a combined solution against a confirmed contract::
 
     python check_completeness.py --contract contract.json --solution solution.docx
 
 Input formats: PDF, DOCX, ODT, TXT and Markdown. PDF extraction tries optional
 Python readers already installed, then an available ``pdftotext`` executable.
+DOCX and ODT are read in their current view through office_text.py, which must
+sit next to this script: text in pending tracked deletions does not count.
 Scans without embedded text should use a manually completed contract.
 
 Exit codes: 0 = check passed or draft written, 1 = expected content missing,
@@ -26,14 +32,14 @@ Exit codes: 0 = check passed or draft written, 1 = expected content missing,
 from __future__ import annotations
 
 import argparse
-import html
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import unicodedata
-import zipfile
 from pathlib import Path
 from typing import Any
 
@@ -69,11 +75,52 @@ def warn(message: str) -> None:
     print(f"warning: {message}", file=sys.stderr)
 
 
-def xml_to_text(raw: bytes) -> str:
-    text = raw.decode("utf-8", "replace")
-    text = re.sub(r"</(?:w:p|text:p|text:h)>|<w:br[^>]*/>", "\n", text)
-    text = re.sub(r"<[^>]+>", "", text)
-    return html.unescape(text)
+def read_office(path: Path) -> tuple[str, str]:
+    """DOCX or ODT in its current view, through office_text.py next to this script."""
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        from office_text import OfficeTextError, read_office_text
+    except ImportError:
+        die("office_text.py must sit next to this script to read DOCX or ODT files")
+    try:
+        return read_office_text(path)
+    except OfficeTextError as exc:
+        die(str(exc))
+
+
+def same_file(first: Path, second: Path) -> bool:
+    try:
+        return first.samefile(second)
+    except OSError:
+        return first.resolve() == second.resolve()
+
+
+def write_contract(contract: dict[str, Any], target: Path, inputs: list[Path], overwrite: bool) -> None:
+    """Write the draft without replacing an input or, unless asked, an existing file."""
+    for other in inputs:
+        if same_file(target, other):
+            die(f"--write-contract must not point at an input file: {target}")
+    if target.exists():
+        if not overwrite:
+            die(f"{target} exists; a confirmed contract would be lost. "
+                "Choose a new file name, or pass --overwrite to replace it.")
+        try:
+            old = json.loads(target.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            old = None
+        if isinstance(old, dict) and old.get("confirmed"):
+            warn(f"replacing the confirmed contract {target} with an unconfirmed draft")
+    target.parent.mkdir(parents=True, exist_ok=True)
+    handle, temporary = tempfile.mkstemp(dir=target.parent, prefix=f".{target.name}.", suffix=".tmp")
+    try:
+        with os.fdopen(handle, "w", encoding="utf-8") as stream:
+            stream.write(json.dumps(contract, ensure_ascii=False, indent=2) + "\n")
+        os.replace(temporary, target)
+    except BaseException:
+        Path(temporary).unlink(missing_ok=True)
+        raise
 
 
 def pdf_text(path: Path) -> tuple[str, str]:
@@ -137,19 +184,8 @@ def read_text(path: Path) -> tuple[str, str]:
     if suffix == ".pdf":
         return pdf_text(path)
 
-    if suffix == ".docx":
-        try:
-            with zipfile.ZipFile(path) as archive:
-                return xml_to_text(archive.read("word/document.xml")), "DOCX XML"
-        except (OSError, KeyError, zipfile.BadZipFile) as exc:
-            die(f"cannot read DOCX {path}: {exc}")
-
-    if suffix == ".odt":
-        try:
-            with zipfile.ZipFile(path) as archive:
-                return xml_to_text(archive.read("content.xml")), "ODT XML"
-        except (OSError, KeyError, zipfile.BadZipFile) as exc:
-            die(f"cannot read ODT {path}: {exc}")
+    if suffix in (".docx", ".odt"):
+        return read_office(path)
 
     if suffix in (".md", ".txt", ""):
         try:
@@ -385,6 +421,11 @@ def main() -> int:
     parser.add_argument("--exam", action="append", type=Path, help="exam source; repeatable")
     parser.add_argument("--exam-id", action="append", help="stable ID corresponding to --exam")
     parser.add_argument("--write-contract", type=Path, help="write an unconfirmed JSON draft")
+    parser.add_argument(
+        "--overwrite",
+        action="store_true",
+        help="allow --write-contract to replace an existing file",
+    )
     parser.add_argument("--contract", type=Path, help="confirmed JSON completeness contract")
     parser.add_argument("--solution", type=Path, help="solution document to verify")
     parser.add_argument("--pattern", help="custom regex; group 1 must be the task label")
@@ -418,10 +459,8 @@ def main() -> int:
     contract = seed_contract(args.exam, args.exam_id, pattern)
     print_draft(contract)
     if args.write_contract:
-        args.write_contract.parent.mkdir(parents=True, exist_ok=True)
-        args.write_contract.write_text(
-            json.dumps(contract, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-        )
+        inputs = list(args.exam) + ([args.solution] if args.solution else [])
+        write_contract(contract, args.write_contract, inputs, args.overwrite)
         print(f"Draft contract written to {args.write_contract}")
         print("Visually compare it with every paper, correct it, then set confirmed to true.")
 

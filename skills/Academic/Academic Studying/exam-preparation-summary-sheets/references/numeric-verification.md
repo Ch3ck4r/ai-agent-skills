@@ -1,3 +1,5 @@
+<!-- Shared file: the same copy ships with exam-preparation-summary-sheets and past-exam-solutions. Keep both copies identical. -->
+
 # Verifying calculations
 
 Applies to any document that contains worked arithmetic: model solutions, cheat sheets, revision notes. Read it before writing a calculation-based answer, not after.
@@ -88,19 +90,24 @@ Run this on every multi-step calculation. It is mechanical, it takes seconds, an
 
 Course-specific mathematics is where correctness and plausibility diverge most sharply. A formula frequently admits more than one reasonable reading — an average taken over one set or a wider one, a denominator that includes or excludes a term, a normalisation over signed values or magnitudes. Both readings produce a defensible number. Only one matches the marking scheme.
 
-The course's own worked example is the arbitrator. Find it, reproduce it, and see which reading reproduces the printed result.
+The course's own worked example is the arbitrator, but only after its input provenance has been checked. Trace the exact input table through every slide or page the worked example uses; a later step may silently change a value. Reproduce the example from the inputs visibly associated with each step, then see which reading reproduces the printed result.
 
 ```python
 # The lecture's own example prints an intermediate of 3.50.
 # Which reading of "the mean" produces it?
 over_all      = (1 + 4 + 3 + 6) / 4     # 3.50  ← matches
 over_shared   = (1 + 4 + 3) / 3         # 2.67
+
+# But the source table lists 5, not 6, for the fourth value.
+source_all    = (1 + 4 + 3 + 5) / 4     # 3.25 from the source table
 ```
+
+Here, reproducing 3.50 does not establish the averaging convention, because it first requires accepting an unannounced input change from 5 to 6. Report the input drift and choose the primary convention from the printed formula, its definitions and the rest of the course evidence.
 
 When you do this, three outcomes are worth handling differently:
 
 - **One reading reproduces the example.** Use it. Say in the document which convention it is, so the person can defend the choice.
-- **The example is itself inconsistent** — the printed intermediate cannot be produced from the printed inputs under any reading. This happens; teaching materials contain errors. Say so plainly, name the inconsistency, and pick the reading the rest of the course supports. The person meeting that slide later will be grateful rather than confused.
+- **The example is itself inconsistent** — the printed intermediate cannot be produced from the original inputs under any reading, or the inputs change silently between steps. This happens; teaching materials contain errors. Say so plainly, name the inconsistency, and pick the reading the formula definitions and the rest of the course support. The person meeting that slide later will be grateful rather than confused.
 - **Two readings both fit.** Give the primary result, note the alternative and what it yields, and advise stating the chosen convention in one clause in the exam. Examiners generally accept a defensible convention that is declared.
 
 ## Rounding robustness
@@ -131,12 +138,12 @@ Track units through the calculation. A rate per year multiplied by a multi-year 
 
 Before accepting a formula, ask:
 
-- Do both sides have the same unit?
-- Is each percentage applied to the quantity named in the source?
+- Do both sides of an equation have the same unit?
+- Is each percentage applied to the quantity named in the source or the question?
 - Is a flow annual, monthly, per item, or one-time?
 - Does a present-value, conversion, or normalisation factor appear exactly once?
 
-If a course formula is dimensionally ambiguous, derive it from the underlying relationship and show the material alternative reading.
+If a formula in the materials is dimensionally ambiguous, derive it from the underlying relationship and show the material alternative reading.
 
 ## Independent checks and invariants
 
@@ -150,17 +157,17 @@ For iterative procedures, recompute state after each step. Do not assume that a 
 
 When two defensible conventions materially change the answer:
 
-1. identify the ambiguity in the source;
+1. identify the ambiguity in the printed formula or source;
 2. choose the primary reading using the current-course source hierarchy;
 3. calculate the relevant alternative with the same inputs;
 4. explain which assumption causes the difference.
 
-Include an alternative only when a learner could reasonably encounter that reading or when the course materials actually conflict.
+Do not create a catalogue of immaterial variants. Include an alternative only when a learner or marker could reasonably read the task that way or when the course materials actually conflict.
 
 ## What to put in the document
 
 Show the working, not only the result. In a marked exam the working carries most of the credit, so a solution that jumps to the answer teaches the wrong habit.
 
-Include, in order: the inputs with units, the intermediate values with their column or step sums, the formula with values substituted, and the result. Then one line of interpretation — what the number means in context — because this is often the part learners omit.
+Include, in order: the inputs with units, the intermediate values with their column or step sums, the formula with values substituted, and the result. Then one line of interpretation — what the number means in context, for an exam task in the situation the question describes — because it is often worth marks of its own and is the part learners omit.
 
 Note the convention you used wherever more than one was available. One clause is enough.

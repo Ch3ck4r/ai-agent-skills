@@ -9,13 +9,13 @@ description: >-
 license: MIT
 compatibility: "Platform-neutral under the Agent Skills standard, written for Claude Code, claude.ai and Codex. Reading and checking need Python 3 with lxml; the native refresh needs Windows with Word and the Zotero Word add-in."
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
   updated: "2026-12-01"
 ---
 
 # Zotero Document Integration - Citation Manager
 
-*Version 1.2.1 · 2026-12-01 (based on 1.2.0).*
+*Version 1.2.2 · 2026-12-01 (based on 1.2.1).*
 
 Carry out the part that was actually commissioned: **collection**, **Word fields** or both. A commission for a collection includes no Word change; a Word commission does not automatically include corrections to existing Zotero metadata. Commissions and answers already given remain valid; do not ask again about a scope that has been settled.
 
@@ -32,7 +32,7 @@ Determine at the start which mode is available (step 5 below). Without the nativ
 
 ## Getting started and choosing the path
 
-1. Read the current project handover and the project entry point, where they exist. If the project names further skills or rule files (for example academic-literature-review-support for source checks, Word work and handovers), they apply in addition; otherwise the protection and check steps of this skill are enough. Do not take over old project paths or earlier approvals as a new authorization.
+1. Read the current project handover and the project entry point, where they exist. If the project names further skills or rule files, they apply in addition. Where they are installed, the direct companions are `source-claim-check` for source checks, `word-redline` for tracked changes in Word and `project-handover` for the handover; a thesis project may route all three through `academic-literature-review-support`. Without them, the protection and check steps of this skill are enough. Do not take over old project paths or earlier approvals as a new authorization.
 2. Take the run parameters from the project file or the handover, otherwise ask once: leading DOCX, Zotero library (user or group), target collection, citation style and language, revision view. For Word changes also the author name and the delivery target as in word-redline (proposal: the signed-in user and a copy). Paths, collection names and project tools (such as a jump-link script) belong in the project file, not here.
 3. Identify the leading saved DOCX and the commissioned scope. Secure a baseline, SHA-256 and extraction. Check whether Word still holds unsaved changes before a file is to be replaced. A pure inventory may continue on a snapshot that is explicitly marked as saved.
 4. Keep four units apart: **citation label** (author/year), **work/publication version**, **Zotero record** (library + key/URI) and **text occurrence/citation field**. None of them can reliably be replaced by the count of another.

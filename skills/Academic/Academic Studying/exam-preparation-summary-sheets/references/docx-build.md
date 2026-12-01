@@ -143,6 +143,8 @@ node build_template.js output.docx part1.js part2.js
 
 The template accepts a platform-appropriate output path and chapter modules. If `require('docx')` fails, select another creation route or configure the already-installed module path according to the host environment. Do not assume a package is globally resolvable.
 
+The output path must end in `.docx` and must not name one of the input files. An existing output is not replaced unless you pass `--overwrite`, which is meant for rebuilding your own earlier output; a guide someone has edited since gets a new file name instead. The document is written to a temporary file next to the target and moved into place only when it is complete. Title, header, creator, description and body font can be set through `DOCX_TITLE`, `DOCX_HEADER`, `DOCX_CREATOR`, `DOCX_DESCRIPTION` and `DOCX_BODY_FONT`, the monospace font of the helpers through `DOCX_MONO_FONT`; the older `CHEATSHEET_*` names still work. Without them, title and header are the output file name.
+
 ### Modular build layout
 
 For a long guide, keep the tested helper separate from content modules:
@@ -182,6 +184,8 @@ Build it with:
 ```text
 node build_template.js output.docx part1.js part2.js
 ```
+
+After a content fix, rebuild the same output with `node build_template.js --overwrite output.docx part1.js part2.js`.
 
 Syntax-check the assembler, helper, and each part before building:
 

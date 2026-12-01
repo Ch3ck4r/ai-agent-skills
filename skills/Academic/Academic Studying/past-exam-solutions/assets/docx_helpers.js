@@ -1,5 +1,7 @@
 /**
- * docx_helpers.js — optional building blocks for past-exam model solutions.
+ * docx_helpers.js — optional building blocks for study documents: exam-prep guides
+ * and past-exam model solutions. The same copy ships with
+ * exam-preparation-summary-sheets and past-exam-solutions; keep both identical.
  *
  * Usage:
  *   const H = require('./docx_helpers');
@@ -12,6 +14,9 @@
  *   H.p([{ t: "normal " }, { t: "bold", b: true }, { t: " code", mono: true }])
  *   Run fields: t (text), b (bold), i (italic), mono (monospace), color (hex).
  *
+ * Fonts: DOCX_MONO_FONT and DOCX_BODY_FONT override the defaults (the older names
+ * CHEATSHEET_* and EXAM_SOLUTION_* still work).
+ *
  * Requires the `docx` npm package to be available in the current Node runtime.
  * This helper is optional; the skill may use another document-generation route.
  */
@@ -22,13 +27,16 @@ const {
 } = require('docx');
 
 const CONTENT_W = 9026;          // A4 minus 1" margins each side
-const MONO = process.env.EXAM_SOLUTION_MONO_FONT || "Consolas";
-const BODY = process.env.EXAM_SOLUTION_BODY_FONT || "Calibri";
+const env = (name, fallback) =>
+  process.env[`DOCX_${name}`] || process.env[`CHEATSHEET_${name}`] ||
+  process.env[`EXAM_SOLUTION_${name}`] || fallback;
+const MONO = env("MONO_FONT", "Consolas");
+const BODY = env("BODY_FONT", "Calibri");
 
 const NOBORDER = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
 const THIN = (c) => ({ style: BorderStyle.SINGLE, size: 4, color: c || "BFBFBF" });
 
-/* --- Listen-Instanzen: jede neue nummerierte Liste startet bei 1 --- */
+/* --- list instances: every new numbered list starts at 1 --- */
 let listInstance = 0;
 let lastWasNumbered = false;
 function breakList() { lastWasNumbered = false; }

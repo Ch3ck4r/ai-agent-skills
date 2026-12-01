@@ -3,7 +3,7 @@ name: source-claim-check
 description: "Check a cited text against its sources: each claim against the source it cites, direct quotations against the page, numbers and secondary citations, plus paraphrase distance through a word-sequence scan against the source PDFs (runs of six or more identical words, striking five-word runs, tables included). Built on an independent checking brief and an agreed depth: full, parallel, targeted or off, with a skipped check labelled unchecked. Use for source, citation or plagiarism checks, before submitting or passing on a cited text, after criticism of the citations, and when someone asks to check the references, to run a claim-to-source check, or to speed up or skip the source check."
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Source Claim Check
@@ -34,9 +34,9 @@ the user or the project sets another; quotations stay in their original language
 
 ## 2. Provide the material
 
-1. **Draft with stable identifiers:** a .docx directly (paragraphs `P<n>` as in the `dump`
-   of word-redline, table cells `T<t>.R<r>.C<c>/P<n>`) or .md/.txt with blank lines between
-   paragraphs.
+1. **Draft with stable identifiers:** a .docx directly (`overlap.py` numbers paragraphs
+   `P<n>` the same way as the `dump` of word-redline, table cells `T<t>.R<r>.C<c>/P<n>`) or
+   .md/.txt with blank lines between paragraphs.
 2. **Sources as files:** the cited works as PDF or text, for example Zotero attachments or
    project folders. If `corpus.py` reports "needs OCR", the file has no text layer. Then
    arrange OCR or list the affected claims as "not checkable".
@@ -130,8 +130,9 @@ Output (<language>, no summary, no praise), file <path>/report_<part>.md:
 - Re-read every finding of severity high or medium at its location yourself, because
   checkers err too. Then confirm, weaken or discard it, each with a reason.
 - Give the user a findings table: location · problem · evidence · severity · proposal. The
-  user decides about changes to the content. Corrections in a Word file go through
-  word-redline as tracked changes.
+  user decides about changes to the content. Corrections in a Word file go in as tracked
+  changes: through word-redline where it is installed, otherwise with the available docx
+  tooling, or as a corrected copy with a change list if that tooling cannot track changes.
 - Take nothing from a checker's report into the text unchecked. Mark suspicious passages
   instead of smoothing them over silently; otherwise the pointer the user needs for the fix
   disappears.

@@ -52,10 +52,10 @@ From the target project, run the example for your agent with a GitHub CLI versio
 
 ```sh
 # Codex
-gh skill install Ch3ck4r/ai-agent-skills "skills/Projects/project-glossary" --pin 2026-12-01-r3 --agent codex --scope project
+gh skill install Ch3ck4r/ai-agent-skills "skills/Projects/project-glossary" --pin 2026-12-02-p1 --agent codex --scope project
 
 # Claude Code
-gh skill install Ch3ck4r/ai-agent-skills "skills/Academic/Academic Writing/source-claim-check" --pin 2026-12-01-r3 --agent claude-code --scope project
+gh skill install Ch3ck4r/ai-agent-skills "skills/Academic/Academic Writing/source-claim-check" --pin 2026-12-02-p1 --agent claude-code --scope project
 ```
 
 For another skill, use the repository folder containing its `SKILL.md`. The catalog links above point to each folder's README. Quote paths containing spaces, including the Academic categories. Use `--scope user` to install across your projects. [GitHub CLI reference](https://cli.github.com/manual/gh_skill_install)
@@ -70,7 +70,7 @@ gh skill install ./project-glossary --from-local --all --agent codex --scope pro
 
 Paste this into a local Codex or Claude Code session with access to the project and GitHub. Replace the skill name to install a different skill.
 
-> Install the `project-glossary` skill from https://github.com/Ch3ck4r/ai-agent-skills at release `2026-12-01-r3` for this project. Download the matching individual ZIP from that release and extract the complete skill folder, including its supporting files, into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Ask before replacing an existing copy. Verify that the installed folder contains `SKILL.md` and show me its path.
+> Install the `project-glossary` skill from https://github.com/Ch3ck4r/ai-agent-skills at release `2026-12-02-p1` for this project. Download the matching individual ZIP from that release and extract the complete skill folder, including its supporting files, into `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. Ask before replacing an existing copy. Verify that the installed folder contains `SKILL.md` and show me its path.
 
 ## License
 

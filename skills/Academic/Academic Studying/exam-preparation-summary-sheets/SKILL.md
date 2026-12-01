@@ -124,6 +124,8 @@ Perform separate checks:
 5. **Structure:** audit headings, tables, page numbers, repeated headers, language, and accessibility with available tools.
 6. **Layout:** render through any available route and inspect every page for ordinary guides. For unusually long documents, inspect a contact sheet of all pages plus every calculation, wide table, diagram, and section boundary at readable resolution.
 
+Where the `source-claim-check` skill is installed, run checks 2 and 4 through it when the guide will be passed on or the user asks for a source check. Give it the guide, the course files and which statement cites which file, at depth **targeted**: definitions, formulas, numbers, relevance claims and disputed conventions are the risk sentences. Its word-sequence scan will flag wording taken over from the slides; in a study guide that is expected and not a finding by itself. Otherwise do both checks by hand as described, and say in the report which route was used.
+
 If no renderer exists, perform structural checks and disclose that visual rendering was not verified. Never imply a check occurred when it did not.
 
 ### Phase 10 — Report the result and limits
@@ -168,4 +170,5 @@ End with:
 ## Optional scripts and assets
 
 - `scripts/check_coverage.py` — validate a confirmed course-coverage contract and its chapter anchors
+- `scripts/office_text.py` — reads DOCX and ODT in their current view for the checker; keep it next to `check_coverage.py`
 - `scripts/build_template.js` and `assets/docx_helpers.js` — optional Node-based DOCX route when the `docx` package is available

@@ -1,3 +1,5 @@
+<!-- Shared file: the same copy ships with exam-preparation-summary-sheets and past-exam-solutions. Keep both copies identical. -->
+
 # Verifying calculations
 
 Applies to any document that contains worked arithmetic: model solutions, cheat sheets, revision notes. Read it before writing a calculation-based answer, not after.
@@ -6,6 +8,7 @@ Applies to any document that contains worked arithmetic: model solutions, cheat 
 
 - [Why prose arithmetic fails](#why-prose-arithmetic-fails)
 - [Execute, don't assert](#execute-dont-assert)
+- [Lock the source inputs](#lock-the-source-inputs)
 - [The internal-consistency check](#the-internal-consistency-check)
 - [The convention problem](#the-convention-problem)
 - [Rounding robustness](#rounding-robustness)
@@ -31,7 +34,7 @@ The consequence is unusually bad, too. A wrong result in a revision document is 
 
 ## Execute, don't assert
 
-Every number that appears in the document comes out of a calculation that actually ran in this session. Python below is the usual route; a spreadsheet, notebook, or symbolic tool is equally fine. What is not fine is a number that was only written down.
+Every number that appears in the document comes out of a calculation that ran in this session. Use any reliable capability already available: a calculator, spreadsheet, notebook, symbolic tool, or code runtime. Python below is an illustration, not a platform requirement.
 
 ```python
 from fractions import Fraction as F
@@ -49,6 +52,18 @@ Three things make this worth the extra minute:
 **Print the intermediates, not just the answer.** The intermediates are what goes in the document, and they are what the next check needs.
 
 **Keep the script.** When the person asks "where does the 0.83 come from", you re-run it instead of re-deriving it.
+
+## Lock the source inputs
+
+Execution cannot catch input drift: a formula may run perfectly after a `5` from the source was silently transcribed as `6`, or after values from two variants of an exercise were mixed. Before calculating, create a small input manifest containing the variable, exact value, unit, material ID, and verified locator. Use that same manifest for the calculation and the printed worked example.
+
+```text
+variable | value | unit | material_id | locator
+cost     | 5.00  | EUR  | exercise-03 | task 2, row 1
+units    | 20    | item | exercise-03 | task 2, row 1
+```
+
+When a later slide or solution changes an input, treat it as a new variant rather than overwriting the first one. Reconcile the variants explicitly and state which one the guide uses. For image-heavy or handwritten sources, verify every decisive digit visually before locking the manifest.
 
 ## The internal-consistency check
 
@@ -75,16 +90,19 @@ Run this on every multi-step calculation. It is mechanical, it takes seconds, an
 
 Course-specific mathematics is where correctness and plausibility diverge most sharply. A formula frequently admits more than one reasonable reading — an average taken over one set or a wider one, a denominator that includes or excludes a term, a normalisation over signed values or magnitudes. Both readings produce a defensible number. Only one matches the marking scheme.
 
-The course's own worked example is strong evidence only after its input provenance has been checked. Trace the exact input table through every slide or page used by the worked example; a later step may silently change a value. Reproduce the example from the inputs visibly associated with each step before using it to arbitrate between conventions.
+The course's own worked example is the arbitrator, but only after its input provenance has been checked. Trace the exact input table through every slide or page the worked example uses; a later step may silently change a value. Reproduce the example from the inputs visibly associated with each step, then see which reading reproduces the printed result.
 
 ```python
-# The source table and a later worked slide silently disagree.
-source_all    = (1 + 4 + 3 + 5) / 4     # 3.25 from the source table
-worked_all    = (1 + 4 + 3 + 6) / 4     # 3.50 from the later slide
+# The lecture's own example prints an intermediate of 3.50.
+# Which reading of "the mean" produces it?
+over_all      = (1 + 4 + 3 + 6) / 4     # 3.50  ← matches
 over_shared   = (1 + 4 + 3) / 3         # 2.67
+
+# But the source table lists 5, not 6, for the fourth value.
+source_all    = (1 + 4 + 3 + 5) / 4     # 3.25 from the source table
 ```
 
-Here, reproducing 3.50 does not establish the intended averaging convention because it first requires accepting an unannounced input change from 5 to 6. Report the input drift and choose the primary convention from the printed formula, its definitions, and the rest of the course evidence.
+Here, reproducing 3.50 does not establish the averaging convention, because it first requires accepting an unannounced input change from 5 to 6. Report the input drift and choose the primary convention from the printed formula, its definitions and the rest of the course evidence.
 
 When you do this, three outcomes are worth handling differently:
 
@@ -116,22 +134,22 @@ When a result is legitimately surprising — a similarity of exactly 0, a coeffi
 
 ## Units and dimensions
 
-Track units through the calculation. A rate per year multiplied by a multi-year cash flow, a percentage applied to the wrong base, or a one-time cost treated as recurring can produce a plausible number with the wrong meaning.
+Track units through the calculation. A rate per year multiplied by a multi-year quantity, a percentage applied to the wrong base, or a one-time cost treated as recurring can produce a plausible number with the wrong meaning.
 
 Before accepting a formula, ask:
 
 - Do both sides of an equation have the same unit?
-- Is each percentage applied to the quantity named in the question?
+- Is each percentage applied to the quantity named in the source or the question?
 - Is a flow annual, monthly, per item, or one-time?
-- Does a present-value or normalisation factor appear exactly once?
+- Does a present-value, conversion, or normalisation factor appear exactly once?
 
-If the printed formula is dimensionally ambiguous, derive it from the underlying relationship and show the material alternative reading.
+If a formula in the materials is dimensionally ambiguous, derive it from the underlying relationship and show the material alternative reading.
 
 ## Independent checks and invariants
 
 For a complex algorithm, re-running the same implementation is not an independent check. Use a different route when feasible: direct enumeration, a second formula, a spreadsheet cross-check, or a problem-specific invariant.
 
-Examples of useful invariants include totals that must reconcile, probabilities that must sum to one, active and passive matrix sums that must agree, a critical path whose task durations must equal project duration, or a cost allocation whose parts must return to the original total.
+Useful invariants include totals that must reconcile, probabilities that must sum to one, matrix row/column totals that must agree, path durations that must equal a project duration, or allocated parts that must return to the original total.
 
 For iterative procedures, recompute state after each step. Do not assume that a critical set, ranking, denominator, or constraint remains unchanged after an intervention.
 
@@ -140,16 +158,16 @@ For iterative procedures, recompute state after each step. Do not assume that a 
 When two defensible conventions materially change the answer:
 
 1. identify the ambiguity in the printed formula or source;
-2. choose the primary reading using the source hierarchy;
+2. choose the primary reading using the current-course source hierarchy;
 3. calculate the relevant alternative with the same inputs;
 4. explain which assumption causes the difference.
 
-Do not create a catalogue of immaterial variants. Include an alternative only when a student or marker could reasonably read the task that way or when the course materials actually conflict.
+Do not create a catalogue of immaterial variants. Include an alternative only when a learner or marker could reasonably read the task that way or when the course materials actually conflict.
 
 ## What to put in the document
 
 Show the working, not only the result. In a marked exam the working carries most of the credit, so a solution that jumps to the answer teaches the wrong habit.
 
-Include, in order: the inputs with units, the intermediate values with their column or step sums, the formula with values substituted, and the result. Then one line of interpretation — what the number means in the situation the question describes — because that is frequently worth marks of its own and is the part people omit.
+Include, in order: the inputs with units, the intermediate values with their column or step sums, the formula with values substituted, and the result. Then one line of interpretation — what the number means in context, for an exam task in the situation the question describes — because it is often worth marks of its own and is the part learners omit.
 
 Note the convention you used wherever more than one was available. One clause is enough.

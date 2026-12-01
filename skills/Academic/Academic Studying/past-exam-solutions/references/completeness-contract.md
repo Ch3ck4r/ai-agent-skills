@@ -40,7 +40,9 @@ If the source has usable text, seed a draft:
 python check_completeness.py --exam paper.pdf --write-contract contract.json
 ```
 
-The script tries available Python PDF readers and then an available `pdftotext` command. It also accepts `.txt`, `.md`, `.docx`, and `.odt`. A scan with no embedded text will usually produce an empty or incomplete draft.
+The script tries available Python PDF readers and then an available `pdftotext` command. It also accepts `.txt`, `.md`, `.docx`, and `.odt`; Word and ODT files are read through `office_text.py` (keep it next to the checker) in their current view, so text deleted under tracked changes, comments and field codes do not count and pending insertions do. A scan with no embedded text will usually produce an empty or incomplete draft.
+
+`--write-contract` never replaces a file silently. It refuses a target that is one of its input files, and it refuses an existing contract, because that may be one you already corrected and confirmed. Choose a new file name, or pass `--overwrite` when you really mean to replace a draft. The new contract is written to a temporary file and moved into place only when complete.
 
 Open the paper visually and correct the draft. Add missed tasks, marks, tables, diagrams, and stable section anchors. Set top-level `confirmed` to `true` only after this comparison. For several papers, combine their exam entries into one contract and keep IDs unique.
 

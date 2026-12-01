@@ -3,7 +3,7 @@ name: word-redline
 description: "Edit existing Word documents (.docx) with tracked changes and prove the result. At the start, ask for the author name (default: the signed-in user) and the delivery target (default: a copy). Includes backup, lock and timestamp handling and a tested script that protects Zotero fields, cross-references, links and other people's revisions, with a check battery down to the PDF. Use whenever text in an existing .docx that someone reviews or owns is to be changed, and for tracked changes, track changes, redlines, editing the original directly or incorporating corrections. Load together with a docx skill where one is available."
 license: MIT
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Word Redline
@@ -47,8 +47,9 @@ run, no answer), the defaults apply and the delivery says so.
 **Scope.** Change only the passages you were asked to change, and work at sentence or word
 level: replace the words that change, not the whole paragraph. That way the reviewer sees
 exactly what is new. Neither accept nor reject other authors' changes unless explicitly
-asked to. If cited claims change in substance, apply at least the "targeted" depth of
-source-claim-check before delivery.
+asked to. If cited claims change in substance, check them against their sources before
+delivery: with source-claim-check at depth "targeted" or deeper where it is installed,
+otherwise by comparing each changed claim with the cited page and saying so in the delivery.
 
 ## 2. File on the computer: lock, backup, timestamp
 
@@ -175,4 +176,5 @@ Tell the user briefly:
 
 For the review: read in Word with "No Markup", check individual changes with "All Markup",
 and filter by person to see only this round. If the project keeps a handover, write the
-entry according to project-handover, with file, author name and check result.
+entry with file, author name and check result, following project-handover where it is
+installed, otherwise the project's own format.

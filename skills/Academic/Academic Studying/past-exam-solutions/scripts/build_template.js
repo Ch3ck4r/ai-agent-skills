@@ -1,27 +1,76 @@
 /**
- * Optional Node/docx assembler for past-exam model solutions.
+ * Optional Node/docx assembler for study documents: exam-prep guides and
+ * past-exam model solutions. The same copy ships with
+ * exam-preparation-summary-sheets and past-exam-solutions; keep both identical.
  *
  * Usage:
- *   node build_template.js output.docx part1.js [part2.js ...]
+ *   node build_template.js [--overwrite] output.docx part1.js [part2.js ...]
  *
  * Each part module exports either an array of docx blocks or a function that
  * returns such an array. Copy docx_helpers.js next to the part modules when
  * they use it. The output path is supplied by the caller; no platform-specific
  * directory is assumed.
+ *
+ * The output must end in .docx and must not be one of the input files. An
+ * existing output is replaced only with --overwrite, for a rebuild of your own
+ * earlier output; a file someone has edited gets a new name instead. The
+ * document is written to a temporary file first and then moved into place.
+ *
+ * Title, header, creator, description and body font come from DOCX_TITLE,
+ * DOCX_HEADER, DOCX_CREATOR, DOCX_DESCRIPTION and DOCX_BODY_FONT (the older
+ * names CHEATSHEET_* and EXAM_SOLUTION_* still work). Without them the title
+ * and header are the output file name.
  */
 
 const fs = require('fs');
 const path = require('path');
 
+const USAGE = 'Usage: node build_template.js [--overwrite] output.docx part1.js [part2.js ...]';
+
+function fail(message) {
+  console.error(message);
+  process.exit(2);
+}
+
+const rawArgs = process.argv.slice(2);
+const flags = rawArgs.filter(a => a.startsWith('--'));
+const args = rawArgs.filter(a => !a.startsWith('--'));
+const unknown = flags.filter(f => f !== '--overwrite');
+if (unknown.length) fail(`Unknown option ${unknown.join(', ')}. ${USAGE}`);
+const overwrite = flags.includes('--overwrite');
+if (args.length < 2) fail(USAGE);
+
+const outputPath = path.resolve(args[0]);
+const partPaths = args.slice(1).map(p => path.resolve(p));
+if (path.extname(outputPath).toLowerCase() !== '.docx') {
+  fail(`The output must be a .docx file: ${outputPath}. ${USAGE}`);
+}
+
+// The same file under another spelling of the path (case, links) also counts.
+function sameFile(a, b) {
+  const caseless = process.platform === 'win32' || process.platform === 'darwin';
+  const norm = p => {
+    let r = p;
+    try { r = fs.realpathSync.native(p); } catch (err) { r = path.resolve(p); }
+    return caseless ? r.toLowerCase() : r;
+  };
+  return norm(a) === norm(b);
+}
+const inputs = [...partPaths, path.join(path.dirname(partPaths[0]), 'docx_helpers.js')];
+for (const input of inputs) {
+  if (sameFile(outputPath, input)) fail(`Use a different output path: ${outputPath} is an input file.`);
+}
+if (fs.existsSync(outputPath) && !overwrite) {
+  fail(`${outputPath} exists. Pass --overwrite to rebuild your own earlier output, ` +
+       'or choose a new file name. Never replace a file someone has edited.');
+}
+
 let D;
 try {
   D = require('docx');
 } catch (err) {
-  console.error(
-    "The optional Node 'docx' package is not resolvable. " +
-    "Use another available document route or configure the host's installed module path."
-  );
-  process.exit(2);
+  fail("The optional Node 'docx' package is not resolvable. " +
+       "Use another available document route or configure the host's installed module path.");
 }
 
 const {
@@ -29,18 +78,14 @@ const {
   AlignmentType, LevelFormat, BorderStyle
 } = D;
 
-const args = process.argv.slice(2);
-if (args.length < 2) {
-  console.error('Usage: node build_template.js output.docx part1.js [part2.js ...]');
-  process.exit(2);
-}
-
-const outputPath = path.resolve(args[0]);
-const partPaths = args.slice(1).map(p => path.resolve(p));
-const title = process.env.EXAM_SOLUTION_TITLE || 'Past exam — model solutions';
-const headerText = process.env.EXAM_SOLUTION_HEADER || title;
-const creator = process.env.EXAM_SOLUTION_CREATOR || 'Past-exam solution workflow';
-const bodyFont = process.env.EXAM_SOLUTION_BODY_FONT || 'Calibri';
+const env = (name, fallback) =>
+  process.env[`DOCX_${name}`] || process.env[`CHEATSHEET_${name}`] ||
+  process.env[`EXAM_SOLUTION_${name}`] || fallback;
+const title = env('TITLE', path.basename(outputPath, path.extname(outputPath)));
+const headerText = env('HEADER', title);
+const creator = env('CREATOR', 'build_template.js');
+const description = env('DESCRIPTION', '');
+const bodyFont = env('BODY_FONT', 'Calibri');
 
 const children = partPaths.flatMap(partPath => {
   const exported = require(partPath);
@@ -54,7 +99,7 @@ const children = partPaths.flatMap(partPath => {
 const doc = new Document({
   creator,
   title,
-  description: 'Verified model solutions for past exams',
+  description,
   styles: {
     default: { document: { run: { font: bodyFont, size: 21 } } },
     paragraphStyles: [
@@ -82,12 +127,12 @@ const doc = new Document({
         reference: 'bullets',
         levels: [
           {
-            level: 0, format: LevelFormat.BULLET, text: '\u2022',
+            level: 0, format: LevelFormat.BULLET, text: '•',
             alignment: AlignmentType.LEFT,
             style: { paragraph: { indent: { left: 400, hanging: 220 } } }
           },
           {
-            level: 1, format: LevelFormat.BULLET, text: '\u25E6',
+            level: 1, format: LevelFormat.BULLET, text: '◦',
             alignment: AlignmentType.LEFT,
             style: { paragraph: { indent: { left: 760, hanging: 220 } } }
           }
@@ -136,12 +181,18 @@ const doc = new Document({
 });
 
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+const temporary = path.join(path.dirname(outputPath), `.${path.basename(outputPath)}.${process.pid}.tmp`);
 Packer.toBuffer(doc)
   .then(buffer => {
-    fs.writeFileSync(outputPath, buffer);
+    fs.writeFileSync(temporary, buffer);
+    if (fs.existsSync(outputPath) && !overwrite) {
+      throw new Error(`${outputPath} appeared while building; nothing was replaced.`);
+    }
+    fs.renameSync(temporary, outputPath);
     console.log(`written: ${outputPath} (${buffer.length} bytes)`);
   })
   .catch(err => {
+    try { fs.unlinkSync(temporary); } catch (ignored) { /* nothing to clean up */ }
     console.error(err && err.stack ? err.stack : String(err));
     process.exitCode = 1;
   });

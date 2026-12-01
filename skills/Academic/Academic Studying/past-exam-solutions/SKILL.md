@@ -37,7 +37,7 @@ When the user supplies an existing model solution for review, preserve the sourc
 - compare every task against the confirmed completeness contract and the question actually printed;
 - assess the core answer, calculations, citations, and explanatory commentary separately;
 - classify findings as a core error, exam-risky caveat, source mismatch, unsupported addition, or optional improvement;
-- deliver the review first, and modify the supplied solution only when the user explicitly asks for the edit.
+- deliver the review first, and modify the supplied solution only when the user explicitly asks for the edit. Make that edit in a copy and keep the original: in a Word file as tracked changes with the `word-redline` skill where it is installed, otherwise with the available document route, listing every change (location, old, new) in the review when that route cannot track changes.
 
 The verification phases below still apply in audit mode. Phase 7 applies only when the user requests a revised deliverable.
 
@@ -137,7 +137,7 @@ Five checks, in this order, none of them optional:
 
 1. **Completeness.** Run `scripts/check_completeness.py` against the finished document, scoped by exam ID. Every sub-task from the confirmed contract must appear.
 2. **Numbers.** Every calculation re-run and internally consistent, per Phase 6.
-3. **References.** Verify *every* answer-level citation against the actual files — the file exists, the cited location exists, and it actually supports the claim. A reference that points at the wrong slide is worse than none, because it costs the person time and trust. Spot-checking is only acceptable for a large supplementary index, after the answer-level references have passed.
+3. **References.** Verify *every* answer-level citation against the actual files — the file exists, the cited location exists, and it actually supports the claim. A reference that points at the wrong slide is worse than none, because it costs the person time and trust. Spot-checking is only acceptable for a large supplementary index, after the answer-level references have passed. Where the `source-claim-check` skill is installed, run this check through it: give it the solution, the course files and which answer cites which file, at depth **targeted** with every answer-level citation named as a risk sentence. Its word-sequence scan will flag wording taken over from the course materials; in a model solution that is expected and not a finding by itself. Without that skill, check each citation by hand as above.
 4. **Structure.** Headings, tables, repeated header rows, page numbering.
 5. **Layout.** Render the document to images and look at them — see `references/docx-build.md`.
 
@@ -184,4 +184,5 @@ Say what the document covers, and say plainly what you could not settle. Useful 
 ## Scripts and assets
 
 - `scripts/check_completeness.py` — seed and verify a confirmed completeness contract, scoped per exam
+- `scripts/office_text.py` — reads DOCX and ODT in their current view for the checker; keep it next to `check_completeness.py`
 - `scripts/build_template.js` and `assets/docx_helpers.js` — the Node/`docx` build route

@@ -4,7 +4,7 @@ description: "Plans, builds, reworks and reviews presentations (PowerPoint/PPTX 
 license: MIT
 compatibility: "Platform-neutral under the Agent Skills standard, written for Claude Code, claude.ai and Codex. The scripts need Python 3 with python-pptx; rendering needs LibreOffice (on Windows alternatively PowerPoint through pywin32) and pdftoppm or PyMuPDF; contact sheets need Pillow."
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
   updated: "2026-12-01"
   replaces: "praesentationen-vorgehen (unnumbered)"
 ---
@@ -23,7 +23,7 @@ After the meso approval there are two ways; the choice is made at gate 2: **sequ
 4. **When in doubt, ask** – bundled (at most three questions per round) and each with your own recommendation, so that the user only has to confirm. Mark what does not block the work as an assumption and carry on.
 5. **Protect the originals.** Always work in a copy of the file and save it as a new version (suffix `_v2`, `_v3` …). In existing decks, edit slides only as copies of the original slide; remove originals only after approval.
 6. **Language and terms.** Messages to the user follow the language of the user and the conversation. An existing deck keeps its language; a new deck uses the language that the request or the briefing names, otherwise the conversation's. Use the established technical and project terminology. Multilingual decks: agree on one language version (sequentially up to and including gate 3, parallel per slide until the last batch is approved), then translate, then implement or check the layout for all versions.
-7. **Sound in substance.** Regulatory and technical statements only with a checked source (article, annex, standard; for facts that change, "as of <date>"). Separate legal text from interpretation, mark questions of interpretation as open points to clarify, never invent article or standard numbers from memory. Mark what is not backed up as "to be verified".
+7. **Sound in substance.** Regulatory and technical statements only with a checked source (article, annex, standard; for facts that change, "as of <date>"). Separate legal text from interpretation, mark questions of interpretation as open points to clarify, never invent article or standard numbers from memory. Mark what is not backed up as "to be verified". Where the `source-claim-check` skill is installed, check the step 3 text with it (in parallel mode each batch) at depth **targeted**, given as Markdown with one paragraph per text zone under its slide ID; otherwise compare each statement with its source yourself.
 8. **Discussion decks do not assert.** For alignment meetings, phrase open guiding questions instead of fixed results and mark proposals visibly as "To be discussed".
 9. **Use the material that exists:** uploaded files, project documents, templates and style guides (see step 0), screenshots, connected sources and, for current facts, the web. Record the source for each statement.
 

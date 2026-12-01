@@ -8,7 +8,7 @@ description: >-
   reports, policies, deliverables and code.
 license: MIT
 metadata:
-  version: "1.1.1"
+  version: "1.1.2"
 ---
 
 # Project Glossary
@@ -111,7 +111,7 @@ Cover every surface: body text, headings, tables, captions, diagram and figure l
 
 **Protected spans** are never edited; a conflict inside one goes into the report as a recommendation. They are direct quotations; citations, reference lists and titles of works; legal text; text that records someone's position, such as the user's answers in a decision log, comments or minutes; and names of things outside the documents, such as the product, repository, project or files.
 
-Log every change: location, old → new, glossary entry. In a `.docx` make them tracked changes with whichever docx skill is available; elsewhere the log is the record.
+Log every change: location, old → new, glossary entry. In a `.docx` make them tracked changes, with the `word-redline` skill where it is installed (it protects fields, cross-references and other authors' changes), otherwise with whichever docx skill is available; elsewhere the log is the record.
 
 ## 6. Check
 

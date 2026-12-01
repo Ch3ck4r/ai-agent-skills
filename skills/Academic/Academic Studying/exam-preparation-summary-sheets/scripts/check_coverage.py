@@ -4,7 +4,9 @@
 The contract is authoritative only after visual confirmation against the source
 inventory. This checker validates IDs and references, permits an empty optional
 assessment-evidence list, and can confirm that every topic has a visible chapter
-anchor in a DOCX, ODT, TXT, Markdown, or extractable PDF guide.
+anchor in a DOCX, ODT, TXT, Markdown, or extractable PDF guide. DOCX and ODT are
+read in their current view through office_text.py, which must sit next to this
+script: text in pending tracked deletions does not count as present.
 
 Examples
 --------
@@ -18,14 +20,12 @@ contract, unreadable input, or unavailable PDF extraction.
 from __future__ import annotations
 
 import argparse
-import html
 import json
 import re
 import shutil
 import subprocess
 import sys
 import unicodedata
-import zipfile
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -36,11 +36,19 @@ def die(message: str) -> None:
     raise SystemExit(2)
 
 
-def xml_to_text(raw: bytes) -> str:
-    text = raw.decode("utf-8", "replace")
-    text = re.sub(r"</(?:w:p|text:p|text:h)>|<w:br[^>]*/>", "\n", text)
-    text = re.sub(r"<[^>]+>", "", text)
-    return html.unescape(text)
+def read_office(path: Path) -> tuple[str, str]:
+    """DOCX or ODT in its current view, through office_text.py next to this script."""
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        from office_text import OfficeTextError, read_office_text
+    except ImportError:
+        die("office_text.py must sit next to this script to read DOCX or ODT files")
+    try:
+        return read_office_text(path)
+    except OfficeTextError as exc:
+        die(str(exc))
 
 
 def pdf_text(path: Path) -> tuple[str, str]:
@@ -90,18 +98,8 @@ def read_text(path: Path) -> tuple[str, str]:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
         return pdf_text(path)
-    if suffix == ".docx":
-        try:
-            with zipfile.ZipFile(path) as archive:
-                return xml_to_text(archive.read("word/document.xml")), "DOCX XML"
-        except (OSError, KeyError, zipfile.BadZipFile) as exc:
-            die(f"cannot read DOCX {path}: {exc}")
-    if suffix == ".odt":
-        try:
-            with zipfile.ZipFile(path) as archive:
-                return xml_to_text(archive.read("content.xml")), "ODT XML"
-        except (OSError, KeyError, zipfile.BadZipFile) as exc:
-            die(f"cannot read ODT {path}: {exc}")
+    if suffix in (".docx", ".odt"):
+        return read_office(path)
     if suffix in (".txt", ".md", ""):
         try:
             return path.read_text(encoding="utf-8", errors="replace"), "plain text"

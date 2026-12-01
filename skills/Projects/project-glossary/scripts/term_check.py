@@ -11,9 +11,9 @@ CHECKLIST.csv columns: variant, canonical, kind, note (note may be missing)
 A variant starting with "re:" is a regular expression. Otherwise matching
 ignores case, treats spaces and hyphens alike, and allows common English
 and German endings. Reads text files and the text of .docx, .pptx and
-.xlsx; tracked deletions in .docx are skipped. Folders are searched for
-these file types; the report counts the other files in them (outside .git)
-as outside the check.
+.xlsx; tracked deletions and text moved away in .docx are skipped. Folders
+are searched for these file types; the report counts the other files in
+them (outside .git) as outside the check.
 
 The report ends with the files checked, skipped and missing.
 Exit codes:
@@ -100,7 +100,9 @@ def units(path):
             names = sorted(n for n in z.namelist() if re.fullmatch(PARTS[ext], n))
             for name in names:
                 xml = z.read(name).decode("utf-8", "replace")
-                xml = re.sub(r"<w:del\b.*?</w:del>", "", xml, flags=re.S)
+                # Drop tracked deletions and moved-away text. A self-closing <w:del/> or
+                # <w:moveFrom/> only marks a paragraph mark and must not open a match.
+                xml = re.sub(r"<w:(del|moveFrom)(?:\s[^>]*)?(?<!/)>.*?</w:\1>", "", xml, flags=re.S)
                 for i, chunk in enumerate(re.split(r"</w:p>|</a:p>|</si>|</c>", xml), 1):
                     found = re.findall(r"<(?:w:|a:)?t(?:\s[^>]*)?>([^<]*)<", chunk)
                     text = html.unescape("".join(found))

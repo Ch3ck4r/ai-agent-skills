@@ -39,7 +39,9 @@ The build script takes its output path and content modules as arguments, so noth
 node build.js /path/to/Solutions.docx content.js
 ```
 
-Title, header and fonts come from the environment if you want to override the defaults: `EXAM_SOLUTION_TITLE`, `EXAM_SOLUTION_HEADER`, `EXAM_SOLUTION_BODY_FONT`, `EXAM_SOLUTION_MONO_FONT`.
+Title, header and fonts come from the environment if you want to override the defaults: `DOCX_TITLE`, `DOCX_HEADER`, `DOCX_BODY_FONT`, `DOCX_MONO_FONT` (the older `EXAM_SOLUTION_*` names still work). Without them, title and header are the output file name.
+
+`scripts/build_template.js` refuses an output that does not end in `.docx`, an output path that names one of its inputs, and an output that already exists. Pass `--overwrite` to rebuild your own earlier output after a fix; a solution document someone has annotated or edited since gets a new file name instead. Keep these checks when you adapt the template into your own `build.js`: the document is written to a temporary file and moved into place only when complete.
 
 ## Blocks specific to a solution document
 

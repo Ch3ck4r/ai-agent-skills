@@ -1,4 +1,4 @@
-# Entwicklungsprüfsatz für Humanizer 3.0.6
+# Entwicklungsprüfsatz für Humanizer 3.0.7
 
 Die installierbare ZIP enthält 22 Aufgaben mit je einer redaktionellen Musterantwort und einer absichtlich fehlerhaften Gegenantwort. Der Skill kann auch ohne diesen Ordner benutzt werden.
 
