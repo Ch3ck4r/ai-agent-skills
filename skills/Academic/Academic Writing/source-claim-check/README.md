@@ -16,7 +16,7 @@ A list of findings tied to the claim, source passage and location, with correcti
 
 ## Installation and reference
 
-Download `source-claim-check.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `source-claim-check/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `source-claim-check.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `source-claim-check/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Word-sequence comparison](scripts/overlap.py) · [MIT license](LICENSE)
 

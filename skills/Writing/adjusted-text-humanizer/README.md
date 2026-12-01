@@ -16,7 +16,7 @@ A revised passage or a style audit, with edits assessed for meaning and evidence
 
 ## Installation and reference
 
-Download `adjusted-text-humanizer.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `adjusted-text-humanizer/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `adjusted-text-humanizer.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `adjusted-text-humanizer/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Development evaluations](evals/README.md) · [MIT license](LICENSE) · [Source acknowledgments](NOTICE)
 

@@ -16,7 +16,7 @@ A reviewed outline or an editable deck, depending on the request. Existing comme
 
 ## Installation and reference
 
-Download `pptx-presentation-workflow.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `pptx-presentation-workflow/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `pptx-presentation-workflow.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `pptx-presentation-workflow/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Build and review guidance](references/pptx-build-and-qa.md) · [MIT license](LICENSE)
 

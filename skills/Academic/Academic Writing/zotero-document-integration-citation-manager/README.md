@@ -16,7 +16,7 @@ An inventory keyed to occurrences and records. Collection changes and document e
 
 ## Installation and reference
 
-Download `zotero-document-integration-citation-manager.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `zotero-document-integration-citation-manager/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `zotero-document-integration-citation-manager.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `zotero-document-integration-citation-manager/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Word field checks](references/word-fields.md) · [MIT license](LICENSE)
 

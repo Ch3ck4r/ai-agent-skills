@@ -16,7 +16,7 @@ A DOCX with tracked changes and a preservation check against the starting docume
 
 ## Installation and reference
 
-Download `word-redline.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `word-redline/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `word-redline.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `word-redline/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Tracked-change helper](scripts/redline.py) · [MIT license](LICENSE)
 

@@ -16,7 +16,7 @@ A version-linked brief with a section for each decision and a consolidated answe
 
 ## Installation and reference
 
-Download `decision-help-brief.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `decision-help-brief/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `decision-help-brief.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `decision-help-brief/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Optional project profile](assets/profile-template.json) · [MIT license](LICENSE)
 

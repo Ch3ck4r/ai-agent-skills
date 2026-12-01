@@ -16,7 +16,7 @@ A project glossary, a CSV of variants to check and a report of terms that need a
 
 ## Installation and reference
 
-Download `project-glossary.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `project-glossary/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `project-glossary.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `project-glossary/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Terminology checker](scripts/term_check.py) · [MIT license](LICENSE)
 

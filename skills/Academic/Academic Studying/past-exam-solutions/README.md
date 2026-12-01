@@ -16,7 +16,7 @@ A worked answer for each numbered subtask, a check of the calculations and a rec
 
 ## Installation and reference
 
-Download `past-exam-solutions.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `past-exam-solutions/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `past-exam-solutions.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `past-exam-solutions/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Completeness criteria](references/completeness-contract.md) · [MIT license](LICENSE)
 

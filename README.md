@@ -42,7 +42,7 @@ Thirteen workflows for Claude and Codex. Each skill has its own instructions, ex
 
 ## Installation
 
-Download a single ZIP from the [latest release](https://github.com/Ch3ck4r/agent-skills/releases/latest). Upload it in Claude’s skill manager, or extract its one skill folder under `.claude/skills/` for Claude Code or `.agents/skills/` for Codex. When copying from this repository, copy the folder containing `SKILL.md`. The individual READMEs describe inputs, examples and dependencies.
+Download a single ZIP from the [latest release](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). Upload it in Claude’s skill manager, or extract its one skill folder under `.claude/skills/` for Claude Code or `.agents/skills/` for Codex. When copying from this repository, copy the folder containing `SKILL.md`. The individual READMEs describe inputs, examples and dependencies.
 
 ## Repository checks
 

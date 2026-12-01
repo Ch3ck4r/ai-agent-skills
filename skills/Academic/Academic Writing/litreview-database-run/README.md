@@ -16,7 +16,7 @@ A reproducible search and export record, deduplicated and screened records, a se
 
 ## Installation and reference
 
-Download `litreview-database-run.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `litreview-database-run/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `litreview-database-run.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `litreview-database-run/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Run kit](assets/run-kit/README.md) · [MIT license](LICENSE)
 

@@ -16,7 +16,7 @@ Depending on the task, a review protocol, documented methodological decisions, a
 
 ## Installation and reference
 
-Download `academic-literature-review-support.zip` from the [release downloads](https://github.com/Ch3ck4r/agent-skills/releases/latest). For project-scoped installation, place the complete `academic-literature-review-support/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+Download `academic-literature-review-support.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `academic-literature-review-support/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
 
 [Workflow](SKILL.md) · [Review methodology](references/litreview-methodology.md) · [MIT license](LICENSE)
 
