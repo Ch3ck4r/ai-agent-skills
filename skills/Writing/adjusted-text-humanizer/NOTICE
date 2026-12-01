@@ -1,0 +1,39 @@
+# NOTICE — humanizer
+
+Copyright (c) 2026 MW. Released under the MIT License.
+
+The rules were independently worded and revised following the September 2026
+reviews. The full MIT permission and warranty notice for this distribution is
+in LICENSE. Version-specific overlap measurements are recorded in the release
+verification, using `evals/provenance_check.py`. The check compares four rule
+texts after removing selected tell phrases and fenced blocks; its result is
+neither a semantic comparison nor a legal test of substantial similarity.
+
+## Sources of ideas
+
+- Wikipedia, "Wikipedia:Signs of AI writing" (WikiProject AI Cleanup), read
+  2026-09-11. An observation-based project page, not a validated standard and
+  not a method for identifying authorship. Text on Wikipedia is available under
+  CC BY-SA 4.0; no text from that page is reproduced here.
+- blader/humanizer, https://github.com/blader/humanizer, commit `9862685`
+  (2026-09-06), MIT License, Copyright (c) 2025 Siqi Chen. Ideas taken: ranking
+  patterns by strength, an explicit check loop, a "when not to act" list.
+- miqdadbadjuber/anti-slop, https://github.com/miqdadbadjuber/anti-slop, commit
+  `11dc5c1`, MIT License, Copyright (c) 2026 Miqdad Badjuber. Ideas taken:
+  separating structural from lexical patterns.
+- hardikpandya/stop-slop, https://github.com/hardikpandya/stop-slop, commit
+  `8da1f03`, MIT License, Copyright (c) 2025 Hardik Pandya. Compared during
+  design; no ideas adopted (its rules conflict with hedge and passive
+  preservation in academic register).
+
+These notices record the sources of ideas. Upstream snapshots distributed in
+the review archive retain their own copyright and complete license notices.
+An overlap count alone does not establish whether a legally substantial portion
+has been used.
+
+## Research cited in the rules
+
+The patterns are editing heuristics. Related findings exist for overused
+vocabulary and for grammatical differences between model and human text, each
+limited to particular corpora, models and tasks; none validates the tiers,
+word lists or thresholds used here.

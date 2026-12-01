@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "created_at": null,
+  "designated_writer": null,
+  "inputs": {
+    "initial_parent_snapshot": {"path": "initial_parent_snapshot.json", "sha256": null},
+    "merge_base_snapshot": {"path": "merge_base_snapshot.json", "sha256": null},
+    "manifest": {"path": "manifest.json", "sha256": null},
+    "normalized_records": {"path": "normalized_records.csv", "sha256": null},
+    "occurrence_crosswalk": {"path": "occurrence_crosswalk.csv", "sha256": null},
+    "dedup_report": {"path": "dedup_report.json", "sha256": null},
+    "decision_events": {"path": "decision_events.jsonl", "sha256": null},
+    "selection_snapshot": {"path": "selection_snapshot.csv", "sha256": null, "selection_semantic_sha256": null}
+  },
+  "canonical_id_allocator_rule": null,
+  "planned_counts": {
+    "creates": 0,
+    "updates": 0,
+    "provenance_only_updates": 0,
+    "rechecks": 0,
+    "open_adjudications": 0
+  },
+  "planned_creates": [],
+  "planned_updates": [],
+  "provenance_only_updates": [],
+  "rechecks": [],
+  "open_adjudications": [],
+  "write_allowlist": [],
+  "protected_fields": [],
+  "pre_write_revalidation": {
+    "checked_at": null,
+    "merge_base_still_current": false,
+    "target_hashes_match": false,
+    "semantic_sets_match": false,
+    "result": null
+  }
+}

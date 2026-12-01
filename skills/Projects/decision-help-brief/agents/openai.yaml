@@ -1,0 +1,7 @@
+interface:
+  display_name: "Decision Help Brief"
+  short_description: "Explain a plan's open questions to newcomers"
+  default_prompt: "Create the decision help brief for the latest plan."
+
+policy:
+  allow_implicit_invocation: true

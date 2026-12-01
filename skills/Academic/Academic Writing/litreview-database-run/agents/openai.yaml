@@ -1,0 +1,4 @@
+interface:
+  display_name: "Literature Database Run"
+  short_description: "Run a literature search from export through screening"
+  default_prompt: "Use $litreview-database-run. Resume this database run from the export. Reconcile duplicates with the previous register and show the screening counts."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Past Exam Solutions"
+  short_description: "Work through exam papers and verify each subtask"
+  default_prompt: "Use $past-exam-solutions. Solve this past paper using the lecture notation. Show the calculation for each numerical answer and flag unreadable symbols."

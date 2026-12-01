@@ -1,0 +1,4 @@
+interface:
+  display_name: "PowerPoint Presentation Workflow"
+  short_description: "Slides top-down: structure, key message, text, layout"
+  default_prompt: "Use $pptx-presentation-workflow and build a presentation with me step by step – start with the overall structure."

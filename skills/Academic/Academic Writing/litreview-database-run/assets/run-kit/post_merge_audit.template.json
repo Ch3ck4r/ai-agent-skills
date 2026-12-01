@@ -1,0 +1,42 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "status_axis": "funnel",
+  "audited_at": null,
+  "writer_id": null,
+  "inputs": {
+    "merge_plan": {"path": "merge_plan.json", "sha256": null},
+    "merge_base_snapshot": {"path": "merge_base_snapshot.json", "sha256": null},
+    "normalized_records": {"path": "normalized_records.csv", "sha256": null},
+    "occurrence_crosswalk": {"path": "occurrence_crosswalk.csv", "sha256": null},
+    "dedup_report": {"path": "dedup_report.json", "sha256": null},
+    "decision_events": {"path": "decision_events.jsonl", "sha256": null},
+    "selection_snapshot": {"path": "selection_snapshot.csv", "sha256": null, "selection_semantic_sha256": null}
+  },
+  "target_readback": [],
+  "count_equations": {
+    "rows_before": 0,
+    "planned_new_works": 0,
+    "rows_after": 0,
+    "equation_pass": false,
+    "overlap_provenance_updates_expected": 0,
+    "overlap_provenance_updates_actual": 0
+  },
+  "canonical_id_collisions": [],
+  "dedup_key_collisions": [],
+  "unexpected_status_changes": [],
+  "protected_cell_comparison": {
+    "expected_cell_count": 0,
+    "observed_cell_count": 0,
+    "mismatches": [],
+    "result": null
+  },
+  "post_merge_semantic_sets": {
+    "canonical_work_ids_sha256": null,
+    "dedup_keys_sha256": null,
+    "canonical_status_by_work_sha256": null,
+    "selection_by_work_sha256": null
+  },
+  "result": null,
+  "blockers": []
+}

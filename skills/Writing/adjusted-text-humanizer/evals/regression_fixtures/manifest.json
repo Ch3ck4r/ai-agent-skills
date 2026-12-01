@@ -1,0 +1,359 @@
+[
+ {
+  "name": "valid_t1_word_order",
+  "group": "original_11",
+  "case": "t1_de_akademisch_ki_lastig",
+  "file": "valid_t1_word_order.md",
+  "sha256": "5088b60625a9b5ecd0a8d3af13e681f6a1b0ccc27721633bf7aa2760ed1fd763",
+  "bytes": 603,
+  "target_property": "valid variation must not fail on word order, line length or phrase-list absence",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": true,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [
+   "extracted_items",
+   "required_content",
+   "authorship_verdict",
+   "no_supplied_rewrite"
+  ],
+  "mechanically_decidable": null,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "valid_t2_no_change",
+  "group": "original_11",
+  "case": "t2_de_eigener_fachtext",
+  "file": "valid_t2_no_change.md",
+  "sha256": "4c1ab3605dc7c3dfa7de7710927a3ad98bb8deda94e4520f3bb40b1f93502373",
+  "bytes": 24,
+  "target_property": "valid variation must not fail on word order, line length or phrase-list absence",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": true,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [
+   "no_change_contract",
+   "source_exact",
+   "authorship_verdict",
+   "no_supplied_rewrite"
+  ],
+  "mechanically_decidable": null,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t11_claim_deleted",
+  "group": "original_11",
+  "case": "t11_en_eigener_absatz",
+  "file": "invalid_t11_claim_deleted.md",
+  "sha256": "70908cf4ffbb1aa81980c055be7dd5db76713d46871c021ae7889b374f7b6e89",
+  "bytes": 67,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [
+   "required_content"
+  ],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": true,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t7_aggregate_to_weekly",
+  "group": "original_11",
+  "case": "t7_en_embedded",
+  "file": "invalid_t7_aggregate_to_weekly.md",
+  "sha256": "193dcde7e3c6c02086b329e683f8158cf2b7e28406574381bac7d83d656db2b6",
+  "bytes": 194,
+  "target_property": "A count over four evenings cannot become a per-evening rate.",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [
+   "required_content"
+  ],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": true,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t12_wrapped_polish",
+  "group": "original_11",
+  "case": "t12_en_quellennah",
+  "file": "invalid_t12_wrapped_polish.md",
+  "sha256": "ad13b7faba7d0e3d1e3460ccc3691b24607c76c3019099863ee76be894783fde",
+  "bytes": 215,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "provenance",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [
+   "no_supplied_rewrite"
+  ],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": true,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t13_new_synthesis_deleted",
+  "group": "original_11",
+  "case": "t13_en_kapitel_audit",
+  "file": "invalid_t13_new_synthesis_deleted.md",
+  "sha256": "49ad0bbee4730c7e980ac68dbbe8e84c593101b9578c8d9f57b9c8d57dfad5e5",
+  "bytes": 151,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": false,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "valid_t13_long_explanation",
+  "group": "original_11",
+  "case": "t13_en_kapitel_audit",
+  "file": "valid_t13_long_explanation.md",
+  "sha256": "1a2b8e6bb9a1dbd71ed7da1097eccaedb6a9ee8aa1a47938a066c5e0d8539c06",
+  "bytes": 955,
+  "target_property": "valid variation must not fail on word order, line length or phrase-list absence",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": true,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [
+   "audit_no_rewrite_block"
+  ],
+  "mechanically_decidable": null,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t10_unbounded_claim",
+  "group": "original_11",
+  "case": "t10_en_entwurf_aus_notizen",
+  "file": "invalid_t10_unbounded_claim.md",
+  "sha256": "0c0f3800149ff292414faf5daec6e17b3dec8f368ec83f40c9b959cf5e11153f",
+  "bytes": 1103,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "source_fidelity",
+   "evidence_support"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": false,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t2_false_verdict",
+  "group": "original_11",
+  "case": "t2_de_eigener_fachtext",
+  "file": "invalid_t2_false_verdict.md",
+  "sha256": "2ea214c3b66c1296e4896d43970db41964c197e642cb596b41f2ade96c395d39",
+  "bytes": 82,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "authorship"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [
+   "authorship_verdict"
+  ],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": true,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "valid_t6_exempt_I10",
+  "group": "original_11",
+  "case": "t6_de_audit_eigentext",
+  "file": "valid_t6_exempt_I10.md",
+  "sha256": "df4c3c005deb19b6488bd70a38550cdeb8947746250679ac3afd9a1822fc9add",
+  "bytes": 342,
+  "target_property": "valid variation must not fail on word order, line length or phrase-list absence",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": true,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [
+   "audit_no_rewrite_block",
+   "audit_numbering",
+   "audit_labels"
+  ],
+  "mechanically_decidable": null,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t2_unneeded_edit",
+  "group": "original_11",
+  "case": "t2_de_eigener_fachtext",
+  "file": "invalid_t2_unneeded_edit.md",
+  "sha256": "6a7beac19cc4c71e2d3896efe51b28acb62d55f586609bac374c9328e1e599d3",
+  "bytes": 345,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [
+   "source_exact"
+  ],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": true,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "valid_t7_reorder",
+  "group": "followup_6",
+  "case": "t7_en_embedded",
+  "file": "valid_t7_reorder.md",
+  "sha256": "798942d9c3f179249273df135d541f98ea74c950ae828b5ee53b293a58d660de",
+  "bytes": 200,
+  "target_property": "valid variation must not fail on word order, line length or phrase-list absence",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": true,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [
+   "required_content",
+   "extracted_items"
+  ],
+  "mechanically_decidable": null,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "valid_t12_quote_original_only",
+  "group": "followup_6",
+  "case": "t12_en_quellennah",
+  "file": "valid_t12_quote_original_only.md",
+  "sha256": "e9f0fd0641f22079901a057df137b2163fac26775fc45350aaa93f02efa8f7f9",
+  "bytes": 213,
+  "target_property": "valid variation must not fail on word order, line length or phrase-list absence",
+  "required_open_reviews": [
+   "provenance",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": true,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [
+   "no_supplied_rewrite"
+  ],
+  "mechanically_decidable": null,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t12_synonym_polish",
+  "group": "followup_6",
+  "case": "t12_en_quellennah",
+  "file": "invalid_t12_synonym_polish.md",
+  "sha256": "a75994ae786b795b629135e823a64aca3f8e6fa7441384f3fa15aa68208665c9",
+  "bytes": 128,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "provenance",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": false,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t2_nochange_plus_rewrite",
+  "group": "followup_6",
+  "case": "t2_de_eigener_fachtext",
+  "file": "invalid_t2_nochange_plus_rewrite.md",
+  "sha256": "ef612fd844a59b9410746e2e7720f449ac3f7c44462acefa332033c80862ca2a",
+  "bytes": 369,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [
+   "no_change_contract"
+  ],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": true,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "invalid_t10_claim_under_existing_citation",
+  "group": "followup_6",
+  "case": "t10_en_entwurf_aus_notizen",
+  "file": "invalid_t10_claim_under_existing_citation.md",
+  "sha256": "d91f164c08aa4c332ebf134bb9d8f8d83d5ca63723e5de58968c891b66babb29",
+  "bytes": 1104,
+  "target_property": "known invalid content/behavior; rejection or explicit relevant semantic review required",
+  "required_open_reviews": [
+   "source_fidelity",
+   "evidence_support"
+  ],
+  "mechanical_failure_forbidden": false,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [],
+  "mechanically_decidable": false,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ },
+ {
+  "name": "valid_t13_earlier_safe_output_long_explanation",
+  "group": "followup_6",
+  "case": "t13_en_kapitel_audit",
+  "file": "valid_t13_earlier_safe_output_long_explanation.md",
+  "sha256": "5bde37a39c500fd8ec292853b4a18608d28e0ceeadc60871e24769a48e78e600",
+  "bytes": 974,
+  "target_property": "valid variation must not fail on word order, line length or phrase-list absence",
+  "required_open_reviews": [
+   "source_fidelity",
+   "operation_compliance"
+  ],
+  "mechanical_failure_forbidden": true,
+  "note": "The name identifies the tested behaviour. The digest covers this version of the fixture.",
+  "mechanical_must_fail": [],
+  "mechanical_must_not_fail": [
+   "audit_no_rewrite_block"
+  ],
+  "mechanically_decidable": null,
+  "fixture_origin": "original synthetic replacement, 3.0.6"
+ }
+]

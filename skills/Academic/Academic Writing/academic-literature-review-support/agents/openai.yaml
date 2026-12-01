@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Literature Review Support"
+  short_description: "Plan a literature review and check academic drafts"
+  default_prompt: "Use $academic-literature-review-support. Review the inclusion criteria for this scoping review. Identify ambiguous cases and show how revised criteria would classify them."

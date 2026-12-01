@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "run_records.schema.json",
+  "title": "Nested and JSONL records for a literature-database run",
+  "$defs": {
+    "required_fulltext_representation": {
+      "enum": ["readable_fulltext", "validated_pdf"]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status_axis": {
+      "enum": [
+        "funnel",
+        "core_selection",
+        "fulltext",
+        "reference_manager",
+        "searchable_index",
+        "literature_role",
+        "coding"
+      ]
+    },
+    "search_variant": {
+      "type": "object",
+      "required": [
+        "variant_id",
+        "role",
+        "protocol_query_path",
+        "protocol_query_sha256",
+        "executed_query_path",
+        "executed_query_sha256",
+        "applied_ui_filters",
+        "execution_scope",
+        "executed_at",
+        "timezone",
+        "displayed_hit_count",
+        "known_item_audit_path",
+        "known_item_audit_sha256",
+        "selected_for_export",
+        "difference_from_prior_variant",
+        "change_rationale"
+      ],
+      "properties": {
+        "variant_id": {"type": "string", "minLength": 1},
+        "role": {"enum": ["candidate", "holdout_test", "final"]},
+        "protocol_query_path": {"type": "string", "minLength": 1},
+        "protocol_query_sha256": {"$ref": "#/$defs/sha256"},
+        "executed_query_path": {"type": ["string", "null"]},
+        "executed_query_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "applied_ui_filters": {"type": "array", "items": {"type": "string"}},
+        "execution_scope": {
+          "type": "object",
+          "required": ["interface_or_api", "indices_or_editions", "access_route"],
+          "properties": {
+            "interface_or_api": {"type": "string", "minLength": 1},
+            "indices_or_editions": {"type": "array", "items": {"type": "string"}},
+            "access_route": {"type": "string", "minLength": 1}
+          },
+          "additionalProperties": false
+        },
+        "executed_at": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+        "timezone": {"type": ["string", "null"]},
+        "displayed_hit_count": {"type": ["integer", "null"], "minimum": 0},
+        "known_item_audit_path": {"type": "string", "minLength": 1},
+        "known_item_audit_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "selected_for_export": {"type": "boolean"},
+        "difference_from_prior_variant": {"type": ["string", "null"]},
+        "change_rationale": {"type": ["string", "null"]}
+      },
+      "additionalProperties": false
+    },
+    "export_chunk": {
+      "type": "object",
+      "required": [
+        "chunk_id",
+        "path",
+        "sha256",
+        "bytes",
+        "export_format",
+        "query_variant_id",
+        "range_start",
+        "range_end",
+        "parsed_rows",
+        "unique_native_ids",
+        "duplicate_native_ids",
+        "invalid_rows",
+        "exported_at"
+      ],
+      "properties": {
+        "chunk_id": {"type": "string", "minLength": 1},
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "bytes": {"type": "integer", "minimum": 1},
+        "export_format": {"type": "string", "minLength": 1},
+        "query_variant_id": {"type": "string", "minLength": 1},
+        "range_start": {"type": "integer", "minimum": 1},
+        "range_end": {"type": "integer", "minimum": 1},
+        "parsed_rows": {"type": "integer", "minimum": 0},
+        "unique_native_ids": {"type": "integer", "minimum": 0},
+        "duplicate_native_ids": {"type": "integer", "minimum": 0},
+        "invalid_rows": {"type": "integer", "minimum": 0},
+        "exported_at": {"$ref": "#/$defs/timestamp"}
+      },
+      "additionalProperties": false
+    },
+    "decision_event": {
+      "type": "object",
+      "required": [
+        "event_id",
+        "canonical_work_id",
+        "source_record_id",
+        "status_axis",
+        "stage",
+        "from_status",
+        "to_status",
+        "result",
+        "code",
+        "reason",
+        "evidence_basis",
+        "evidence_locator",
+        "actor_or_origin",
+        "decision_state",
+        "decided_at",
+        "codebook_version",
+        "batch_id",
+        "transition_id",
+        "supersedes_event_id",
+        "revoked_at",
+        "application_state",
+        "applied_at",
+        "target_path",
+        "target_sha256",
+        "validated_count_delta"
+      ],
+      "properties": {
+        "event_id": {"type": "string", "minLength": 1},
+        "canonical_work_id": {"type": "string", "minLength": 1},
+        "source_record_id": {"type": ["string", "null"]},
+        "status_axis": {"$ref": "#/$defs/status_axis"},
+        "stage": {"type": "string", "minLength": 1},
+        "from_status": {"type": ["string", "null"]},
+        "to_status": {"type": ["string", "null"]},
+        "result": {"type": "string", "minLength": 1},
+        "code": {"type": ["string", "null"]},
+        "reason": {"type": "string", "minLength": 1},
+        "evidence_basis": {"type": "string", "minLength": 1},
+        "evidence_locator": {"type": ["string", "null"]},
+        "actor_or_origin": {"type": "string", "minLength": 1},
+        "decision_state": {"enum": ["proposed", "user_decided", "rejected", "superseded", "revoked"]},
+        "decided_at": {"$ref": "#/$defs/timestamp"},
+        "codebook_version": {"type": "string", "minLength": 1},
+        "batch_id": {"type": "string", "minLength": 1},
+        "transition_id": {"type": ["string", "null"]},
+        "supersedes_event_id": {"type": ["string", "null"]},
+        "revoked_at": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+        "application_state": {"enum": ["proposed", "pending_application", "applied", "failed", "superseded", "revoked"]},
+        "applied_at": {"anyOf": [{"$ref": "#/$defs/timestamp"}, {"type": "null"}]},
+        "target_path": {"type": ["string", "null"]},
+        "target_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+        "validated_count_delta": {"type": ["object", "null"], "additionalProperties": {"type": "integer"}}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"application_state": {"const": "applied"}}},
+          "then": {
+            "properties": {
+              "decision_state": {"const": "user_decided"},
+              "transition_id": {"type": "string", "minLength": 1},
+              "applied_at": {"$ref": "#/$defs/timestamp"},
+              "target_path": {"type": "string", "minLength": 1},
+              "target_sha256": {"$ref": "#/$defs/sha256"}
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "dedup_decision": {
+      "type": "object",
+      "required": [
+        "decision_id",
+        "source_record_ids",
+        "candidate_canonical_work_ids",
+        "decision",
+        "match_method",
+        "evidence",
+        "decided_at",
+        "actor_or_origin"
+      ],
+      "properties": {
+        "decision_id": {"type": "string", "minLength": 1},
+        "source_record_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "candidate_canonical_work_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "decision": {"enum": ["exact_overlap", "new_canonical_work", "related_version", "probable_match", "unresolved"]},
+        "match_method": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1},
+        "decided_at": {"$ref": "#/$defs/timestamp"},
+        "actor_or_origin": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "reference_manager_import_record": {
+      "type": "object",
+      "required": [
+        "canonical_work_id",
+        "source_record_ids",
+        "databases",
+        "dedup_key",
+        "doi_normalized",
+        "title_normalized",
+        "bibliographic_year",
+        "first_author_normalized",
+        "status_axis",
+        "status_basis",
+        "canonical_funnel_status",
+        "adjudicated_funnel_status",
+        "effective_funnel_status",
+        "decision_state",
+        "application_state",
+        "transition_id",
+        "selection_state",
+        "target_collection",
+        "planned_action",
+        "bibliographic_match_method",
+        "bibliographic_match_result",
+        "match_evidence",
+        "candidate_parent_keys",
+        "preexisting_parent_key",
+        "prewrite_collections",
+        "attachment_action",
+        "canonical_file_sha256"
+      ],
+      "properties": {
+        "canonical_work_id": {"type": "string", "minLength": 1},
+        "source_record_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "databases": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "dedup_key": {"type": "string", "minLength": 1},
+        "doi_normalized": {"type": ["string", "null"]},
+        "title_normalized": {"type": "string", "minLength": 1},
+        "bibliographic_year": {"type": ["integer", "null"]},
+        "first_author_normalized": {"type": ["string", "null"]},
+        "status_axis": {"const": "reference_manager"},
+        "status_basis": {"enum": ["canonical_status", "effective_status"]},
+        "canonical_funnel_status": {"enum": ["E", "P", "I", "U"]},
+        "adjudicated_funnel_status": {"type": ["string", "null"], "enum": ["E", "P", "I", "U", null]},
+        "effective_funnel_status": {"enum": ["E", "P", "I", "U"]},
+        "decision_state": {"enum": ["none", "proposed", "user_decided", "rejected", "superseded", "revoked"]},
+        "application_state": {"enum": ["not_applicable", "proposed", "pending_application", "applied", "failed", "superseded", "revoked"]},
+        "transition_id": {"type": ["string", "null"]},
+        "selection_state": {"enum": ["not_assessed", "candidate", "provisional_core", "reserve", "not_selected", "final_core"]},
+        "target_collection": {"type": "string", "minLength": 1},
+        "planned_action": {"enum": ["reuse", "create", "unresolved", "skip"]},
+        "bibliographic_match_method": {"type": ["string", "null"]},
+        "bibliographic_match_result": {"enum": ["unique_match", "no_match", "ambiguous", "not_checked"]},
+        "match_evidence": {"type": ["string", "null"]},
+        "candidate_parent_keys": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "preexisting_parent_key": {"type": ["string", "null"]},
+        "prewrite_collections": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "attachment_action": {"enum": ["none", "attach_validated_pdf", "reuse_existing_attachment", "unresolved"]},
+        "canonical_file_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]}
+      },
+      "additionalProperties": true
+    },
+    "post_import_record": {
+      "allOf": [
+        {"$ref": "#/$defs/reference_manager_import_record"},
+        {
+          "type": "object",
+          "required": [
+            "write_result",
+            "observed_parent_key_after",
+            "expected_collections",
+            "observed_collections",
+            "collection_readback_result",
+            "unexpected_collection_overlap",
+            "attachment_key",
+            "stored_or_linked",
+            "reference_manager_backing_file_path",
+            "backing_file_exists",
+            "stored_file_sha256",
+            "attachment_evidence_path",
+            "attachment_evidence_sha256",
+            "byte_equivalent",
+            "content_equivalent",
+            "equivalence_method",
+            "equivalence_result",
+            "parser_result",
+            "readback_at",
+            "reference_manager_snapshot_after_sha256"
+          ],
+          "properties": {
+            "write_result": {"enum": ["created", "reused", "skipped", "failed", "not_executed"]},
+            "observed_parent_key_after": {"type": ["string", "null"]},
+            "expected_collections": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+            "observed_collections": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+            "collection_readback_result": {"enum": ["pass", "fail", "blocked", "not_applicable"]},
+            "unexpected_collection_overlap": {"type": "boolean"},
+            "attachment_key": {"type": ["string", "null"]},
+            "stored_or_linked": {"type": ["string", "null"], "enum": ["stored", "linked", null]},
+            "reference_manager_backing_file_path": {"type": ["string", "null"]},
+            "backing_file_exists": {"type": ["boolean", "null"]},
+            "stored_file_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+            "attachment_evidence_path": {"type": ["string", "null"]},
+            "attachment_evidence_sha256": {"anyOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+            "byte_equivalent": {"type": ["boolean", "null"]},
+            "content_equivalent": {"type": ["boolean", "null"]},
+            "equivalence_method": {"type": ["string", "null"]},
+            "equivalence_result": {"enum": ["pass", "fail", "blocked", "not_applicable"]},
+            "parser_result": {"type": ["string", "null"]},
+            "readback_at": {"$ref": "#/$defs/timestamp"},
+            "reference_manager_snapshot_after_sha256": {"$ref": "#/$defs/sha256"}
+          }
+        }
+      ]
+    }
+  }
+}

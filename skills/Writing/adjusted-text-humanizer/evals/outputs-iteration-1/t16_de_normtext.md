@@ -1,0 +1,1 @@
+Nach der erfundenen Ringbuchordnung muss die Hüttenschreiberin jede Ausgabe eintragen. Bei Regen sollte sie zusätzlich die Farbe des Umschlags angeben. Sie darf nur trockene Karten zurücklegen (Art. 4 Abs. 2 Ringbuchordnung). §§ 7–9 Hüttenheft beschreiben die Reihenfolge der Fächer. Das Register hilft beim Wiederfinden.

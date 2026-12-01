@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0",
+  "defaults": {
+    "encoding": "utf-8",
+    "byte_order_mark": false,
+    "delimiter": ";",
+    "canonical_line_ending": "LF",
+    "null_encoding": "",
+    "boolean_encoding": ["true", "false"],
+    "list_encoding": "compact_json_array"
+  },
+  "artifacts": {
+    "alle_treffer.template.csv": {
+      "target_filename": "Alle_Treffer.csv",
+      "schema_ref": "alle_treffer.csv.schema.json"
+    },
+    "concept_table.template.csv": {
+      "target_filename": "concept_table.csv",
+      "header": "block_id;canonical_concept;synonyms_and_variants;abbreviations;broader_terms;narrower_terms;term_source;target_field;expected_false_positive;keep_drop_rationale",
+      "required_non_null_columns": ["block_id", "canonical_concept", "target_field"],
+      "json_array_columns": ["synonyms_and_variants", "abbreviations", "broader_terms", "narrower_terms"]
+    },
+    "field_map.template.csv": {
+      "target_filename": "field_map.csv",
+      "header": "protocol_block;canonical_field;database_field_code;operator_or_proximity;wildcard_behavior;phrase_behavior;supported;translation_note",
+      "required_non_null_columns": ["protocol_block", "canonical_field", "database_field_code", "supported"],
+      "json_array_columns": [],
+      "boolean_columns": ["supported"]
+    },
+    "fulltext_index.template.csv": {
+      "target_filename": "00_Volltext_Index.csv",
+      "header": "dedup_key;canonical_work_id;source_record_ids;databases;bibliographic_year;title;doi_normalized;selection_state;filename;cache_file_path;reference_manager_backing_file_path;storage_state;holding_validated;bytes;pages;sha256;provider;source_identifier_or_url;acquired_at;version;binary_integrity_result;parser_result;bibliographic_identity_method;bibliographic_identity_result;provenance_result;duplicate_version_result;first_page_check;last_page_check;reference_manager_parent_key;attachment_key;attachment_state;backing_file_exists;stored_sha256;byte_equivalent;content_equivalent;equivalence_method;equivalence_result",
+      "required_non_null_columns": ["dedup_key", "canonical_work_id", "source_record_ids", "databases", "title", "filename", "storage_state", "holding_validated", "bytes", "pages", "sha256", "provider", "acquired_at", "version", "binary_integrity_result", "parser_result", "bibliographic_identity_result", "provenance_result", "duplicate_version_result"],
+      "json_array_columns": ["source_record_ids", "databases"],
+      "boolean_columns": ["holding_validated", "backing_file_exists", "byte_equivalent", "content_equivalent"],
+      "timestamp_columns": ["acquired_at"],
+      "sha256_columns": ["sha256", "stored_sha256"],
+      "positive_integer_columns": ["bytes", "pages"],
+      "enum_columns": {
+        "storage_state": ["cache_only", "reference_manager_only", "both"],
+        "holding_validated": ["true"],
+        "binary_integrity_result": ["pass"],
+        "parser_result": ["pass"],
+        "bibliographic_identity_result": ["pass"],
+        "provenance_result": ["pass"],
+        "duplicate_version_result": ["pass"]
+      }
+    },
+    "fulltext_status.template.csv": {
+      "target_filename": "fulltext_status.csv",
+      "header": "canonical_work_id;source_record_ids;databases;dedup_key;status_axis;status_basis;canonical_funnel_status;effective_funnel_status;selection_state;reference_manager_parent_key;bibliographic_year;title;venue;doi_normalized;purpose;representation_type;readable_fulltext_gate;validated_pdf_gate;file_state;filename;cache_file_path;reference_manager_backing_file_path;storage_state;holding_validated;bytes;pages;sha256;access_observation;provider;source_identifier_or_url;attempted_at;accessed_at;version;content_completeness_result;representation_evidence_path;representation_evidence_sha256;binary_integrity_result;parser_result;bibliographic_identity_result;provenance_result;duplicate_version_result;exact_blocker;next_action",
+      "required_non_null_columns": ["canonical_work_id", "source_record_ids", "databases", "dedup_key", "status_axis", "status_basis", "canonical_funnel_status", "effective_funnel_status", "title", "purpose", "representation_type", "readable_fulltext_gate", "validated_pdf_gate", "file_state", "holding_validated", "attempted_at"],
+      "json_array_columns": ["source_record_ids", "databases"],
+      "boolean_columns": ["holding_validated"],
+      "timestamp_columns": ["attempted_at", "accessed_at"],
+      "sha256_columns": ["sha256", "representation_evidence_sha256"],
+      "positive_integer_columns": ["bytes", "pages"],
+      "enum_columns": {
+        "status_axis": ["fulltext"],
+        "status_basis": ["canonical_status", "effective_status"],
+        "storage_state": ["cache_only", "reference_manager_only", "both"],
+        "representation_type": ["validated_pdf", "publisher_html_fulltext", "none"],
+        "content_completeness_result": ["pass", "fail", "blocked", "not_applicable"],
+        "readable_fulltext_gate": ["pass", "fail", "blocked", "not_applicable"],
+        "validated_pdf_gate": ["pass", "fail", "blocked", "not_applicable"]
+      }
+    },
+    "known_item_audit.template.csv": {
+      "target_filename": "known_item_audit.csv",
+      "header": "item_id;title;doi_or_identifier;holdout_item;accessible_database_status;access_evidence_path;access_evidence_sha256;retrievable_in_access;retrieved_by_candidate_query;query_variant_id;failure_reason;checked_at",
+      "required_non_null_columns": ["item_id", "title", "holdout_item", "accessible_database_status", "retrievable_in_access", "retrieved_by_candidate_query", "query_variant_id", "checked_at"],
+      "json_array_columns": [],
+      "boolean_columns": ["holdout_item", "retrievable_in_access", "retrieved_by_candidate_query"],
+      "timestamp_columns": ["checked_at"],
+      "sha256_columns": ["access_evidence_sha256"]
+    },
+    "normalized_records.template.csv": {
+      "target_filename": "normalized_records.csv",
+      "header": "run_id;source_record_id;source_record_id_scope;source_record_id_method;database;native_accession_id;export_batch;export_row;record_sha256;canonical_work_id;dedup_key;identity_resolution_state;doi_raw;doi_normalized;title;title_normalized;authors;bibliographic_year;online_year;venue;document_type_raw;document_type_normalized;abstract;language;citation_count;citation_count_retrieved_at;categories;raw_record_pointer",
+      "required_non_null_columns": ["run_id", "source_record_id", "source_record_id_scope", "source_record_id_method", "database", "export_batch", "export_row", "record_sha256", "identity_resolution_state", "title", "title_normalized", "authors", "raw_record_pointer"],
+      "json_array_columns": ["authors", "categories"],
+      "timestamp_columns": ["citation_count_retrieved_at"],
+      "sha256_columns": ["record_sha256"],
+      "enum_columns": {
+        "source_record_id_scope": ["run"],
+        "identity_resolution_state": ["unresolved", "existing_exact_overlap", "new_canonical_work", "related_version", "probable_match"]
+      }
+    },
+    "occurrence_crosswalk.template.csv": {
+      "target_filename": "occurrence_crosswalk.csv",
+      "header": "canonical_work_id;source_record_id;run_id;database;native_accession_id;export_file;export_file_sha256;export_row;identity_match_method;identity_match_status;related_canonical_work_id;relationship_type;dedup_decision_event_id",
+      "required_non_null_columns": ["source_record_id", "run_id", "database", "export_file", "export_file_sha256", "export_row", "identity_match_method", "identity_match_status"],
+      "json_array_columns": [],
+      "sha256_columns": ["export_file_sha256"]
+    },
+    "recheck_queue.template.csv": {
+      "target_filename": "recheck_queue.csv",
+      "header": "canonical_work_id;source_record_id;status_axis;trigger;new_evidence_level;prior_decision_event_id;requested_check;queue_status;blocker;next_action;resolution_event_id;updated_at",
+      "required_non_null_columns": ["canonical_work_id", "source_record_id", "status_axis", "trigger", "requested_check", "queue_status", "updated_at"],
+      "json_array_columns": [],
+      "timestamp_columns": ["updated_at"],
+      "enum_columns": {
+        "queue_status": ["open", "in_review", "resolved", "blocked"]
+      }
+    },
+    "reference_manager_import_mapping.template.csv": {
+      "target_filename": "reference_manager_import_mapping.csv",
+      "header": "canonical_work_id;source_record_ids;databases;dedup_key;doi_normalized;title_normalized;bibliographic_year;first_author_normalized;status_axis;status_basis;canonical_funnel_status;adjudicated_funnel_status;effective_funnel_status;decision_state;application_state;transition_id;selection_state;target_collection;planned_action;bibliographic_match_method;bibliographic_match_result;match_evidence;preexisting_parent_key;write_result;observed_parent_key_after;expected_collections;observed_collections;collection_readback_result;unexpected_collection_overlap;attachment_action;attachment_key;stored_or_linked;reference_manager_backing_file_path;backing_file_exists;canonical_file_sha256;stored_file_sha256;attachment_evidence_path;attachment_evidence_sha256;byte_equivalent;content_equivalent;equivalence_method;equivalence_result;parser_result;readback_at;reference_manager_snapshot_after_sha256",
+      "required_non_null_columns": ["canonical_work_id", "source_record_ids", "databases", "dedup_key", "title_normalized", "status_axis", "status_basis", "canonical_funnel_status", "effective_funnel_status", "decision_state", "application_state", "selection_state", "target_collection", "planned_action", "bibliographic_match_result"],
+      "json_array_columns": ["source_record_ids", "databases", "expected_collections", "observed_collections"],
+      "boolean_columns": ["unexpected_collection_overlap", "backing_file_exists", "byte_equivalent", "content_equivalent"],
+      "timestamp_columns": ["readback_at"],
+      "sha256_columns": ["canonical_file_sha256", "stored_file_sha256", "attachment_evidence_sha256", "reference_manager_snapshot_after_sha256"],
+      "enum_columns": {
+        "status_axis": ["reference_manager"],
+        "status_basis": ["canonical_status", "effective_status"],
+        "planned_action": ["reuse", "create", "unresolved", "skip"],
+        "bibliographic_match_result": ["unique_match", "no_match", "ambiguous", "not_checked"],
+        "collection_readback_result": ["pass", "fail", "blocked", "not_applicable"],
+        "equivalence_result": ["pass", "fail", "blocked", "not_applicable"]
+      }
+    },
+    "rules_and_anchors.template.csv": {
+      "target_filename": "rules_and_anchors.csv",
+      "header": "test_id;rule_code;rule_version;rule_text;rule_type;in_anchor_id;in_expected_result;in_actual_result;out_anchor_id;out_expected_result;out_actual_result;sampling_cell_rule;test_status;evidence_path;evidence_sha256;checked_at;codebook_sha256",
+      "required_non_null_columns": ["test_id", "rule_code", "rule_version", "rule_text", "rule_type", "test_status", "checked_at", "codebook_sha256"],
+      "json_array_columns": [],
+      "timestamp_columns": ["checked_at"],
+      "sha256_columns": ["evidence_sha256", "codebook_sha256"],
+      "enum_columns": {
+        "test_status": ["pass", "fail", "blocked", "not_applicable"]
+      }
+    },
+    "selection_snapshot.template.csv": {
+      "target_filename": "selection_snapshot.csv",
+      "header": "canonical_work_id;source_record_ids;databases;dedup_key;doi_normalized;status_axis;status_basis;canonical_funnel_status;adjudicated_funnel_status;effective_funnel_status;decision_state;application_state;transition_id;literature_roles;selection_state;selection_policy_version;selection_policy_sha256;selection_rank;grid_version;grid_axis_1;grid_value_1;grid_axis_2;grid_value_2;cell_target_k;cell_final_k;overall_final_k;thin_cell_state;thin_cell_decision;fulltext_gate_type;fulltext_gate_status;rule_test_ids;anchor_test_ids;target_collection;decision_event_id;selection_reason;selected_at",
+      "required_non_null_columns": ["canonical_work_id", "source_record_ids", "databases", "dedup_key", "status_axis", "status_basis", "canonical_funnel_status", "effective_funnel_status", "decision_state", "application_state", "literature_roles", "selection_state", "selection_policy_version", "selection_policy_sha256"],
+      "json_array_columns": ["source_record_ids", "databases", "literature_roles", "rule_test_ids", "anchor_test_ids"],
+      "integer_columns": ["selection_rank", "cell_target_k", "cell_final_k", "overall_final_k"],
+      "timestamp_columns": ["selected_at"],
+      "sha256_columns": ["selection_policy_sha256"],
+      "enum_columns": {
+        "status_axis": ["core_selection"],
+        "status_basis": ["canonical_status", "effective_status"],
+        "selection_state": ["not_assessed", "candidate", "provisional_core", "reserve", "not_selected", "final_core"],
+        "fulltext_gate_type": ["readable_fulltext", "validated_pdf_acquisition", "none"],
+        "fulltext_gate_status": ["pass", "fail", "blocked", "not_applicable"]
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Zotero Document Integration - Citation Manager"
+  short_description: "Reconcile document citations and inspect Zotero fields"
+  default_prompt: "Use $zotero-document-integration-citation-manager to reconcile the sources of my current manuscript with Zotero and carry out the commissioned collection or Word step with checks."

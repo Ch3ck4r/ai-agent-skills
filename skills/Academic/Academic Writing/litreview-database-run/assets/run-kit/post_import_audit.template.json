@@ -1,0 +1,36 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "status_axis": "reference_manager",
+  "audited_at": null,
+  "inputs": {
+    "import_plan": {"path": "reference_manager_import_plan.json", "sha256": null},
+    "import_mapping": {"path": "reference_manager_import_mapping.csv", "sha256": null},
+    "selection_source": {"path": "selection_snapshot.csv", "sha256": null, "selection_semantic_sha256": null, "selection_semantic_schema_version": "2.0"},
+    "reference_manager_snapshot_before": {"path": null, "sha256": null},
+    "reference_manager_snapshot_after": {"path": null, "sha256": null}
+  },
+  "record_schema": "run_records.schema.json#/$defs/post_import_record",
+  "counts": {
+    "expected_parents": 0,
+    "reused_parents": 0,
+    "created_parents": 0,
+    "unresolved": 0,
+    "write_failures": 0,
+    "readback_matches": 0,
+    "attachment_readback_matches": 0,
+    "orphaned_attachments": 0
+  },
+  "expected_parent_keys": [],
+  "actual_parent_keys": [],
+  "missing_parent_keys": [],
+  "unexpected_parent_keys": [],
+  "expected_collection_memberships": [],
+  "actual_collection_memberships": [],
+  "missing_collection_memberships": [],
+  "unexpected_collection_memberships": [],
+  "unintended_collection_overlap": [],
+  "records": [],
+  "result": null,
+  "blockers": []
+}

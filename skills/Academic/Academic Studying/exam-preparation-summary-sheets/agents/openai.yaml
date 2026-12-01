@@ -1,0 +1,4 @@
+interface:
+  display_name: "Exam Preparation & Summary Sheets"
+  short_description: "Build study notes and check their course coverage"
+  default_prompt: "Use $exam-preparation-summary-sheets. Build a four-page revision sheet from these slides and exercises. Show which learning objective each section covers."

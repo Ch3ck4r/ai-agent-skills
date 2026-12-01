@@ -1,0 +1,64 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "status_axis": "searchable_index",
+  "audit_started_at": null,
+  "audit_finished_at": null,
+  "route": {
+    "provider": null,
+    "interface_or_api": null,
+    "capability_evidence_path": null,
+    "capability_evidence_sha256": null
+  },
+  "inputs": {
+    "post_import_audit": {"path": null, "sha256": null},
+    "reference_manager_snapshot_after": {"path": null, "sha256": null}
+  },
+  "expected": {
+    "canonical_work_ids": [],
+    "document_count": null,
+    "error_count_max": 0
+  },
+  "before": {
+    "observed_at": null,
+    "status": null,
+    "document_count": null,
+    "error_count": null,
+    "index_schema_or_model": null,
+    "snapshot_path": null,
+    "snapshot_sha256": null
+  },
+  "update": {
+    "mode": "incremental",
+    "force_rebuild": false,
+    "started_at": null,
+    "finished_at": null,
+    "reported_processed": null,
+    "reported_added_or_updated": null,
+    "reported_errors": null,
+    "operation_result": null,
+    "evidence_path": null,
+    "evidence_sha256": null
+  },
+  "after": {
+    "observed_at": null,
+    "status": null,
+    "document_count": null,
+    "error_count": null,
+    "index_schema_or_model": null,
+    "snapshot_path": null,
+    "snapshot_sha256": null
+  },
+  "readback": {
+    "observed_canonical_work_ids": [],
+    "missing_canonical_work_ids": [],
+    "unexpected_canonical_work_ids": [],
+    "scope_coverage_result": null
+  },
+  "unexplained_differences": [],
+  "acquisition_claimed": false,
+  "reading_claimed": false,
+  "coding_claimed": false,
+  "result": null,
+  "blockers": []
+}

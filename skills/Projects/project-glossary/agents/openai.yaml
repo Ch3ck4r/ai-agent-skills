@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Glossary"
+  short_description: "Define project terms and find inconsistent usage"
+  default_prompt: "Use $project-glossary. Build a glossary from this specification and decision log. Flag terms whose meaning differs between the two files."

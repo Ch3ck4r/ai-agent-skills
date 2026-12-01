@@ -1,0 +1,27 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "requested_endpoint": null,
+  "updated_at": null,
+  "current_phase": null,
+  "phases": {
+    "inherit_and_contract": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "search_design": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "search_execution": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "raw_export": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "normalization": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "deduplication": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "screening_funnel": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "decision_application": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "adversarial_check": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "central_merge": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "post_merge_audit": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "provisional_core_selection": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "final_core": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "readable_fulltext": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "validated_pdf_acquisition": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "reference_manager_import": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "searchable_index_update": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null},
+    "handover_and_map": {"status": "not_started", "started_at": null, "completed_at": null, "artifacts": [], "validation": [], "blocker": null}
+  }
+}

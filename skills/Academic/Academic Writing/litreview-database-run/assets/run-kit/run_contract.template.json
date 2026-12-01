@@ -1,0 +1,161 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "database_or_library": null,
+  "interface_or_api": null,
+  "started_at": null,
+  "access_scope": {
+    "route": null,
+    "indices_or_editions": [],
+    "coverage_note": null,
+    "checked_at": null,
+    "timezone": null
+  },
+  "artifact_path_map": {
+    "schema_version": "1.0",
+    "separator": "/",
+    "path_roots": {
+      "run": ".",
+      "funnel_run": null,
+      "central": null,
+      "fulltext": null,
+      "reference_manager_files": null
+    },
+    "artifacts": {
+      "run_contract": {"root": "run", "path": "run_contract.json"},
+      "run_state": {"root": "run", "path": "run_state.json"},
+      "run_completion": {"root": "run", "path": "run_completion.json"},
+      "initial_parent_snapshot": {"root": "run", "path": "initial_parent_snapshot.json"},
+      "merge_base_snapshot": {"root": "run", "path": "merge_base_snapshot.json"},
+      "merge_plan": {"root": "run", "path": "merge_plan.json"},
+      "concept_table": {"root": "run", "path": "concept_table.csv"},
+      "known_item_audit": {"root": "run", "path": "known_item_audit.csv"},
+      "field_map": {"root": "run", "path": "field_map.csv"},
+      "export_manifest": {"root": "run", "path": "manifest.json"},
+      "normalized_records": {"root": "run", "path": "normalized_records.csv"},
+      "occurrence_crosswalk": {"root": "run", "path": "occurrence_crosswalk.csv"},
+      "dedup_report": {"root": "run", "path": "dedup_report.json"},
+      "recheck_queue": {"root": "run", "path": "recheck_queue.csv"},
+      "decision_events": {"root": "run", "path": "decision_events.jsonl"},
+      "rules_and_anchors": {"root": "run", "path": "rules_and_anchors.csv"},
+      "selection_snapshot": {"root": "run", "path": "selection_snapshot.csv"},
+      "fulltext_status": {"root": "run", "path": "fulltext_status.csv"},
+      "reference_manager_import_plan": {"root": "run", "path": "reference_manager_import_plan.json"},
+      "reference_manager_import_mapping": {"root": "run", "path": "reference_manager_import_mapping.csv"},
+      "post_import_audit": {"root": "run", "path": "post_import_audit.json"},
+      "post_merge_audit": {"root": "run", "path": "audits/post_merge_audit.json"},
+      "searchable_index_audit": {"root": "run", "path": "audits/searchable_index_audit.json"},
+      "funnel_csv": {"root": "funnel_run", "path": "Alle_Treffer.csv"},
+      "screening_records": {"root": "funnel_run", "path": "screening_records.json"},
+      "central_register": {"root": "central", "path": "Literatur_Gesamtregister.xlsx"},
+      "central_selection": {"root": "central", "path": "Core_Literature_Uebersicht.xlsx"},
+      "central_fulltext_index": {"root": "fulltext", "path": "00_Volltext_Index.csv"}
+    }
+  },
+  "search": {
+    "variant_schema": "run_records.schema.json#/$defs/search_variant",
+    "concept_table": {"path": "concept_table.csv", "sha256": null},
+    "field_map": {"path": "field_map.csv", "sha256": null},
+    "known_item_audit": {"path": "known_item_audit.csv", "sha256": null},
+    "variants": [],
+    "selected_variant_id": null
+  },
+  "export": {
+    "format": null,
+    "result_cap": null,
+    "pagination_method": null,
+    "manifest": {"path": "manifest.json", "sha256": null}
+  },
+  "codebook": {
+    "path": null,
+    "version": null,
+    "sha256": null
+  },
+  "identity": {
+    "source_record_id_prefix": null,
+    "source_record_id_scope": "run",
+    "canonical_work_id_namespace": null,
+    "canonical_work_id_allocator_rule": null,
+    "dedup_rule_path": null,
+    "dedup_rule_version": null,
+    "dedup_rule_sha256": null
+  },
+  "input_artifacts": {
+    "endpoint_gate_matrix": {
+      "path": "endpoint_gate_matrix.json",
+      "sha256": "963983f716869e6a7fe85eb63fd15ed575d5763e7c88337cb455658f10c124f2"
+    },
+    "initial_parent_snapshot": {
+      "path": "initial_parent_snapshot.json",
+      "sha256": null
+    },
+    "central_register_before": {
+      "logical_path": "central_register",
+      "sha256": null
+    },
+    "selection_before": {
+      "logical_path": "central_selection",
+      "sha256": null,
+      "selection_semantic_sha256": null
+    },
+    "selection_snapshot": {
+      "path": "selection_snapshot.csv",
+      "sha256": null,
+      "selection_semantic_sha256": null,
+      "selection_semantic_schema_version": "2.0"
+    },
+    "reference_manager_snapshot_before": {
+      "path": null,
+      "sha256": null
+    }
+  },
+  "target_scope": {
+    "fulltext": {
+      "canonical_work_ids": [],
+      "purpose": null,
+      "required_representation": "readable_fulltext",
+      "scope_relation_to_final_core": "exact",
+      "scope_expansion_reason": null
+    },
+    "reference_manager": {
+      "canonical_work_ids": [],
+      "selection_states": [],
+      "target_collections": [],
+      "attachments_requested": false
+    },
+    "searchable_index": {
+      "requested": false,
+      "scope": null,
+      "canonical_work_ids": []
+    }
+  },
+  "write_policy": {
+    "designated_writer": null,
+    "artifact_allowlist": [],
+    "protected_fields": [],
+    "new_row_manual_fields": []
+  },
+  "requested_endpoint": null,
+  "required_gates_for_endpoint": [],
+  "audit_policy": {
+    "require_independent_verification": false,
+    "independent_checker_id": null,
+    "adversarial_check_method": null
+  },
+  "capabilities": {
+    "file_read": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "file_write": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "browser_session": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "network": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "spreadsheet_engine": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "pdf_parser": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "reference_manager_parent_read": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "reference_manager_parent_write": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "reference_manager_attachment_read": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "reference_manager_attachment_write": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "searchable_index_read": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "searchable_index_write": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null},
+    "independent_checker": {"status": "unknown", "checked_at": null, "method": null, "evidence_path": null, "evidence_sha256": null, "note": null}
+  },
+  "limitations": []
+}

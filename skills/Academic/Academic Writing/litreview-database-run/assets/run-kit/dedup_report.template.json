@@ -1,0 +1,25 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "created_at": null,
+  "inputs": {
+    "manifest": {"path": "manifest.json", "sha256": null},
+    "normalized_records": {"path": "normalized_records.csv", "sha256": null},
+    "initial_parent_snapshot": {"path": "initial_parent_snapshot.json", "sha256": null},
+    "dedup_rule": {"path": null, "version": null, "sha256": null}
+  },
+  "record_schema": "run_records.schema.json#/$defs/dedup_decision",
+  "counts": {
+    "source_occurrences": 0,
+    "existing_exact_overlaps": 0,
+    "new_canonical_works": 0,
+    "related_versions": 0,
+    "probable_matches": 0,
+    "unresolved_identity_cases": 0
+  },
+  "equations": {
+    "source_occurrences_reconciled": false,
+    "crosswalk_reconciled": false
+  },
+  "records": []
+}

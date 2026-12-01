@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "portable_path_separator": "/",
+  "templates": [
+    {"template": "run_contract.template.json", "logical_name": "run_contract", "target": "{run_root}/run_contract.json", "copy_policy": "create"},
+    {"template": "run_state.template.json", "logical_name": "run_state", "target": "{run_root}/run_state.json", "copy_policy": "create"},
+    {"template": "run_completion.template.json", "logical_name": "run_completion", "target": "{run_root}/run_completion.json", "copy_policy": "create_at_closure"},
+    {"template": "initial_parent_snapshot.template.json", "logical_name": "initial_parent_snapshot", "target": "{run_root}/initial_parent_snapshot.json", "copy_policy": "create"},
+    {"template": "merge_base_snapshot.template.json", "logical_name": "merge_base_snapshot", "target": "{run_root}/merge_base_snapshot.json", "copy_policy": "create_immediately_before_merge"},
+    {"template": "merge_plan.template.json", "logical_name": "merge_plan", "target": "{run_root}/merge_plan.json", "copy_policy": "create_after_merge_base"},
+    {"template": "concept_table.template.csv", "logical_name": "concept_table", "target": "{run_root}/concept_table.csv", "copy_policy": "create"},
+    {"template": "known_item_audit.template.csv", "logical_name": "known_item_audit", "target": "{run_root}/known_item_audit.csv", "copy_policy": "create"},
+    {"template": "field_map.template.csv", "logical_name": "field_map", "target": "{run_root}/field_map.csv", "copy_policy": "create"},
+    {"template": "manifest.template.json", "logical_name": "export_manifest", "target": "{run_root}/manifest.json", "copy_policy": "create_after_export"},
+    {"template": "normalized_records.template.csv", "logical_name": "normalized_records", "target": "{run_root}/normalized_records.csv", "copy_policy": "create_after_export"},
+    {"template": "occurrence_crosswalk.template.csv", "logical_name": "occurrence_crosswalk", "target": "{run_root}/occurrence_crosswalk.csv", "copy_policy": "create_after_dedup"},
+    {"template": "dedup_report.template.json", "logical_name": "dedup_report", "target": "{run_root}/dedup_report.json", "copy_policy": "create_after_dedup"},
+    {"template": "recheck_queue.template.csv", "logical_name": "recheck_queue", "target": "{run_root}/recheck_queue.csv", "copy_policy": "create"},
+    {"template": "decision_events.template.jsonl", "logical_name": "decision_events", "target": "{run_root}/decision_events.jsonl", "copy_policy": "create_empty_append_only"},
+    {"template": "rules_and_anchors.template.csv", "logical_name": "rules_and_anchors", "target": "{run_root}/rules_and_anchors.csv", "copy_policy": "create"},
+    {"template": "selection_snapshot.template.csv", "logical_name": "selection_snapshot", "target": "{run_root}/selection_snapshot.csv", "copy_policy": "create_after_selection"},
+    {"template": "fulltext_status.template.csv", "logical_name": "fulltext_status", "target": "{run_root}/fulltext_status.csv", "copy_policy": "create"},
+    {"template": "reference_manager_import_plan.template.json", "logical_name": "reference_manager_import_plan", "target": "{run_root}/reference_manager_import_plan.json", "copy_policy": "create_before_write"},
+    {"template": "reference_manager_import_mapping.template.csv", "logical_name": "reference_manager_import_mapping", "target": "{run_root}/reference_manager_import_mapping.csv", "copy_policy": "create_before_write_then_update_from_readback"},
+    {"template": "post_import_audit.template.json", "logical_name": "post_import_audit", "target": "{run_root}/post_import_audit.json", "copy_policy": "create_from_readback"},
+    {"template": "post_merge_audit.template.json", "logical_name": "post_merge_audit", "target": "{run_root}/audits/post_merge_audit.json", "copy_policy": "create_from_readback"},
+    {"template": "searchable_index_audit.template.json", "logical_name": "searchable_index_audit", "target": "{run_root}/audits/searchable_index_audit.json", "copy_policy": "create_from_readback"},
+    {"template": "alle_treffer.template.csv", "logical_name": "funnel_csv", "target": "{funnel_run_root}/Alle_Treffer.csv", "copy_policy": "create"},
+    {"template": "screening_records.template.json", "logical_name": "screening_records", "target": "{funnel_run_root}/screening_records.json", "copy_policy": "create"},
+    {"template": "fulltext_index.template.csv", "logical_name": "central_fulltext_index", "target": "{fulltext_root}/00_Volltext_Index.csv", "copy_policy": "initialize_if_absent_otherwise_schema_aware_merge_never_overwrite"}
+  ],
+  "support_files": [
+    "README.md",
+    "endpoint_gate_matrix.json",
+    "csv_artifacts.schema.json",
+    "alle_treffer.csv.schema.json",
+    "screening_records.schema.json",
+    "run_records.schema.json",
+    "representation_evidence.schema.json",
+    "selection_semantic_hash.test.json",
+    "validate_run_kit.py"
+  ],
+  "run_support_copies": [
+    {
+      "source": "endpoint_gate_matrix.json",
+      "target": "{run_root}/endpoint_gate_matrix.json",
+      "copy_policy": "copy_exact"
+    }
+  ]
+}

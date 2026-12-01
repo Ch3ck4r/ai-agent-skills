@@ -1,0 +1,4 @@
+interface:
+  display_name: "Adjusted Text Humanizer"
+  short_description: "Edit English and German prose while preserving claims"
+  default_prompt: "Use $adjusted-text-humanizer. Edit this paragraph for a project report. Keep every citation and qualification, and identify any changes that could affect its meaning."

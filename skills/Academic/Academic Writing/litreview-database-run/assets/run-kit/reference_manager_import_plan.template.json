@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "created_at": null,
+  "status_axis": "reference_manager",
+  "inputs": {
+    "selection_source": {
+      "path": "selection_snapshot.csv",
+      "sha256": null,
+      "selection_semantic_sha256": null,
+      "selection_semantic_schema_version": "2.0"
+    },
+    "reference_manager_snapshot": {
+      "path": null,
+      "sha256": null,
+      "observed_at": null,
+      "observation_method": null
+    }
+  },
+  "status_basis": null,
+  "requested_selection_states": [],
+  "target_collections": [],
+  "attachments_requested": false,
+  "match_order": [
+    "normalized_doi",
+    "stable_native_identifier",
+    "normalized_title_year_author"
+  ],
+  "record_schema": "run_records.schema.json#/$defs/reference_manager_import_record",
+  "counts": {
+    "expected_parents": 0,
+    "reuse_existing": 0,
+    "create_new": 0,
+    "unresolved": 0,
+    "skip": 0
+  },
+  "records": []
+}

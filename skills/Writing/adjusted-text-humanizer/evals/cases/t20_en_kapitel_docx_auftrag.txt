@@ -1,0 +1,10 @@
+Auftrag: Prüfe die folgende Kapitelabschrift, ohne Änderungen einzubauen. Eine Word-Datei liegt nicht bei.
+# Findings from the drying loft
+The ledger names four marks on the wooden racks: chalk, soot, glue and wax.[^r] Chalk appears most often. Soot follows closely; glue is rarer.
+| Mark | Boards |
+|---|---:|
+| chalk | 14 |
+| soot | 12 |
+| glue | 5 |
+The marks overlap on some boards. Their counts cannot be added to find the number of boards. In conclusion, the location of wax still needs checking.
+[^r]: Fictional Loft Register, folios 7–8.

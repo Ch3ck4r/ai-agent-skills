@@ -1,0 +1,4 @@
+interface:
+  display_name: "Word Redline"
+  short_description: "Apply and verify tracked edits in Word documents"
+  default_prompt: "Use $word-redline. Apply the marked edits to a copy of this DOCX using tracked changes. Verify that rejecting them restores the original text."

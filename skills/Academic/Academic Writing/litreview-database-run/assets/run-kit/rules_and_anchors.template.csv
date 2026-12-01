@@ -1,0 +1,1 @@
+test_id;rule_code;rule_version;rule_text;rule_type;in_anchor_id;in_expected_result;in_actual_result;out_anchor_id;out_expected_result;out_actual_result;sampling_cell_rule;test_status;evidence_path;evidence_sha256;checked_at;codebook_sha256

@@ -1,0 +1,1 @@
+The folding trial checked crease depth and whether a gloved hand could turn the handle. Across four evenings the crew marked 23 spoiled sheets. The marks helped them decide where to put the waste tray.

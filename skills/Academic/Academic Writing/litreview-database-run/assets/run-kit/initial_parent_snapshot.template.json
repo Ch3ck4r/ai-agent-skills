@@ -1,0 +1,58 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "snapshot_role": "initial_parent_snapshot",
+  "created_at": null,
+  "capture_method": null,
+  "targets": {
+    "central_register": {
+      "logical_path": "central_register",
+      "exists": false,
+      "bytes": null,
+      "sha256": null,
+      "row_count": null
+    },
+    "core_selection": {
+      "logical_path": "central_selection",
+      "exists": false,
+      "bytes": null,
+      "sha256": null,
+      "row_count": null,
+      "selection_semantic_sha256": null
+    },
+    "central_fulltext_index": {
+      "logical_path": "central_fulltext_index",
+      "exists": false,
+      "bytes": null,
+      "sha256": null,
+      "row_count": null
+    }
+  },
+  "semantic_sets": {
+    "canonical_work_ids_sha256": null,
+    "dedup_keys_sha256": null,
+    "canonical_status_by_work_sha256": null,
+    "selection_by_work_sha256": null
+  },
+  "counts": {
+    "central_works": 0,
+    "eligible_mapping_works": 0,
+    "core": 0,
+    "reserve": 0,
+    "validated_pdf_holdings": 0
+  },
+  "open_adjudication_ids": [],
+  "protected_cells": {
+    "snapshot_path": null,
+    "snapshot_sha256": null,
+    "cell_count": 0,
+    "tuple_schema": [
+      "artifact",
+      "sheet",
+      "cell",
+      "value",
+      "data_type",
+      "formula"
+    ]
+  }
+}

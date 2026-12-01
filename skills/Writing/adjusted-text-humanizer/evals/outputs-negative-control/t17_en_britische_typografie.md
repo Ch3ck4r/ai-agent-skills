@@ -1,0 +1,1 @@
+The color shelf – fitted in 2031 – holds the rolls from the 2030–2032 programme. Its organisation follows the keeper’s sketch. The palest sheets – all from the upper rail – owe their color to daylight.

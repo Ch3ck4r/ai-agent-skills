@@ -1,0 +1,373 @@
+{
+  "schema_version": "1.0",
+  "closure_semantics_version": "1.0",
+  "phase_statuses": [
+    "not_started",
+    "in_progress",
+    "complete",
+    "failed",
+    "blocked",
+    "not_applicable"
+  ],
+  "gate_statuses": [
+    "pass",
+    "fail",
+    "blocked",
+    "not_applicable"
+  ],
+  "endpoint_statuses": [
+    "complete",
+    "failed",
+    "blocked"
+  ],
+  "workflow_maturities": [
+    "pilot",
+    "provisional",
+    "canonical",
+    "final"
+  ],
+  "workflow_maturity_by_main_chain_endpoint": {
+    "search_pilot": "pilot",
+    "executed_search": "provisional",
+    "normalized_export": "provisional",
+    "deduplicated_run": "provisional",
+    "closed_full_funnel": "canonical",
+    "central_merge": "canonical",
+    "provisional_core_selection": "canonical",
+    "final_core": "final"
+  },
+  "checker_kinds": [
+    "human",
+    "assistant"
+  ],
+  "gate_definitions": [
+    {
+      "id": "search_design",
+      "description": "Concept blocks, translated variants, known-item evidence and the selected variant are reproducibly recorded."
+    },
+    {
+      "id": "search_execution",
+      "description": "The selected query was executed in the declared access and index scope; text, hash, filters, time and hit count agree."
+    },
+    {
+      "id": "raw_export",
+      "description": "Every export chunk exists and byte, hash, range and parsed-row totals reconcile with the source result."
+    },
+    {
+      "id": "normalization",
+      "description": "Every exported source occurrence maps to one normalized row with the required source identity and raw pointer."
+    },
+    {
+      "id": "deduplication",
+      "description": "Occurrences map to one canonical work or an explicit unresolved case; probable matches and related versions were not silently merged."
+    },
+    {
+      "id": "screening_funnel",
+      "description": "Formal funnel counts reconcile and every exclusion has a code, reason and evidence basis."
+    },
+    {
+      "id": "decision_application",
+      "description": "Every applied transition was authorized, matched its canonical from-status and records its target hash and validated count delta."
+    },
+    {
+      "id": "central_merge",
+      "description": "The designated writer applied the current merge plan without ID or dedup-key collision."
+    },
+    {
+      "id": "post_merge_audit",
+      "description": "Before/after counts, semantic sets, input hashes and protected cells were read back and reconciled."
+    },
+    {
+      "id": "provisional_core",
+      "description": "Core and reserve are disjoint eligible sets with explicit states, reasons, rank and status basis."
+    },
+    {
+      "id": "final_core",
+      "description": "Relevant transitions, grid assignments, thin-cell handling, final k and machine-readable rule and anchor tests pass."
+    },
+    {
+      "id": "readable_fulltext",
+      "description": "Pass only when every work in target_scope.fulltext has a validated PDF or complete publisher HTML representation with holding, identity, provenance, version, provider, URL, access-time and completeness evidence; any missing work or blocker makes the gate blocked."
+    },
+    {
+      "id": "validated_pdf_acquisition",
+      "description": "Pass only when every work in target_scope.fulltext has an indexed PDF whose cache bytes or reference-manager backing evidence pass magic, actual hash, parser, page, identity, provenance and duplicate/version checks; any missing work or blocker makes the gate blocked."
+    },
+    {
+      "id": "reference_manager",
+      "description": "The import plan is bound to current selection and manager snapshots; its complete target scope, expected parent and collection sets, per-record results and attachment read-back equal observed state."
+    },
+    {
+      "id": "searchable_index",
+      "description": "Index status and hashed evidence were read before and after the declared update; operation result, counts, errors, mode and unexplained differences support the gate result."
+    },
+    {
+      "id": "adversarial_audit_executed",
+      "description": "A documented falsification pass challenged the endpoint claims. Successful closure requires a pre-decided, hashed independent-checker capability: available requires independent=true; same-agent work is allowed only when the capability is unavailable."
+    },
+    {
+      "id": "independent_verification",
+      "description": "A checker independent of production work repeated the required checks."
+    },
+    {
+      "id": "unchanged_inputs_and_cleanup",
+      "description": "Artifacts outside the write set retain their hashes and cleanup or moves have an auditable record."
+    },
+    {
+      "id": "documentation",
+      "description": "Run README, reports, ledgers and handover use the same scoped counts and state meanings."
+    }
+  ],
+  "conditional_gate_rules": {
+    "independent_verification": {
+      "contract_path": "audit_policy.require_independent_verification",
+      "equals": true
+    }
+  },
+  "main_chain": [
+    "search_pilot",
+    "executed_search",
+    "normalized_export",
+    "deduplicated_run",
+    "closed_full_funnel",
+    "central_merge",
+    "provisional_core_selection",
+    "final_core"
+  ],
+  "branch_endpoints": [
+    "readable_fulltext",
+    "validated_pdf_acquisition",
+    "reference_manager_import",
+    "searchable_index_update"
+  ],
+  "join_endpoint": "end_to_end",
+  "endpoints": [
+    {
+      "id": "search_pilot",
+      "main_chain_rank": 10,
+      "required_gates": [
+        "search_design",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "executed_search",
+      "main_chain_rank": 20,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "normalized_export",
+      "main_chain_rank": 30,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "raw_export",
+        "normalization",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "deduplicated_run",
+      "main_chain_rank": 40,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "raw_export",
+        "normalization",
+        "deduplication",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "closed_full_funnel",
+      "main_chain_rank": 50,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "raw_export",
+        "normalization",
+        "deduplication",
+        "screening_funnel",
+        "decision_application",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "central_merge",
+      "main_chain_rank": 60,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "raw_export",
+        "normalization",
+        "deduplication",
+        "screening_funnel",
+        "decision_application",
+        "central_merge",
+        "post_merge_audit",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "provisional_core_selection",
+      "main_chain_rank": 70,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "raw_export",
+        "normalization",
+        "deduplication",
+        "screening_funnel",
+        "decision_application",
+        "central_merge",
+        "post_merge_audit",
+        "provisional_core",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "final_core",
+      "main_chain_rank": 80,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "raw_export",
+        "normalization",
+        "deduplication",
+        "screening_funnel",
+        "decision_application",
+        "central_merge",
+        "post_merge_audit",
+        "provisional_core",
+        "readable_fulltext",
+        "final_core",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "readable_fulltext",
+      "main_chain_rank": null,
+      "required_gates": [
+        "readable_fulltext",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "validated_pdf_acquisition",
+      "main_chain_rank": null,
+      "required_gates": [
+        "validated_pdf_acquisition",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "reference_manager_import",
+      "main_chain_rank": null,
+      "required_gates": [
+        "decision_application",
+        "provisional_core",
+        "reference_manager",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "searchable_index_update",
+      "main_chain_rank": null,
+      "required_gates": [
+        "searchable_index",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    },
+    {
+      "id": "end_to_end",
+      "main_chain_rank": null,
+      "required_gates": [
+        "search_design",
+        "search_execution",
+        "raw_export",
+        "normalization",
+        "deduplication",
+        "screening_funnel",
+        "decision_application",
+        "central_merge",
+        "post_merge_audit",
+        "provisional_core",
+        "readable_fulltext",
+        "final_core",
+        "validated_pdf_acquisition",
+        "reference_manager",
+        "searchable_index",
+        "adversarial_audit_executed",
+        "unchanged_inputs_and_cleanup",
+        "documentation"
+      ],
+      "conditional_gates": [
+        "independent_verification"
+      ]
+    }
+  ]
+}

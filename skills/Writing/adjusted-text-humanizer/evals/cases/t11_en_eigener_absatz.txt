@@ -1,0 +1,1 @@
+The upper rack holds folded paper, while the lower rack holds loose samples. A fold does more than make a sheet fit the box: it records where the original printer placed the edge. For the loose samples that edge is unknown. The inventory therefore records rack and edge position in separate fields.

@@ -1,0 +1,4 @@
+Street trees can lower daytime surface temperatures by up to 2.4 °C in dense residential blocks (Okafor et al., 2021, p. 14). However, this effect may weaken during prolonged droughts, when irrigation is restricted. Green roofs reduce indoor peak temperatures in top-floor flats, but the reviewed evidence comes from only three cities (Lindqvist & Moreau, 2023, pp. 5–7). Taken together, these findings suggest that planting programmes and roof retrofits can complement each other, although neither has been evaluated over more than five summers.
+
+Open points
+- Length: 83 words, counted as whitespace-separated words including citations (target: at most 90; the original has 171). Cut: the two framing sentences at the start, the sentence that restated the three-city limitation and the closing summary. Every claim, qualifier, figure and citation is unchanged.

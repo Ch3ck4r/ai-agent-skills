@@ -1,0 +1,33 @@
+{
+  "schema_version": "2.0",
+  "run_id": null,
+  "created_at": null,
+  "selected_query_variant_id": null,
+  "query_binding": {
+    "protocol_query_path": null,
+    "protocol_query_sha256": null,
+    "executed_query_path": null,
+    "executed_query_sha256": null,
+    "executed_at": null,
+    "timezone": null,
+    "displayed_hit_count": null,
+    "applied_ui_filters": []
+  },
+  "export_binding": {
+    "format": null,
+    "result_cap": null,
+    "fixed_sort": null,
+    "partition_method": null,
+    "exported_at": null
+  },
+  "record_schema": "run_records.schema.json#/$defs/export_chunk",
+  "totals": {
+    "displayed_hit_count": null,
+    "raw_export_rows": 0,
+    "parsed_rows": 0,
+    "unique_native_ids": 0,
+    "duplicate_occurrences": 0,
+    "invalid_rows": 0
+  },
+  "chunks": []
+}

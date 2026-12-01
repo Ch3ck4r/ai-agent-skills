@@ -1,0 +1,40 @@
+{
+  "_note": "Template for the project profile of the skill decision-help-brief. Copy it as decision-help-brief.json into the project root and adapt it. Fields: references/profile.md. Keys starting with _ are comments.",
+  "profile": 1,
+  "project": "Name of the project",
+  "language": "en",
+  "address": "informal",
+  "plan": {
+    "pattern": "docs/*-plan.md",
+    "selection": "highest number in the file name",
+    "target": {"replace": "-plan.md", "with": "-decision-help-brief.md"},
+    "title": "Decision help brief: {plan}",
+    "item_types": [
+      {"prefix": "Q", "singular": "Open question", "table": "Open questions"},
+      {"prefix": "P", "singular": "Change proposal", "table": "Change proposals"}
+    ],
+    "row_pattern": "^\\|\\s*({id})\\s*\\|",
+    "columns": {"evidence": "Section", "blocks": "Blocks"}
+  },
+  "sources": [
+    {
+      "file": "specification.md",
+      "role": "Specification",
+      "always_read": ["Glossary"],
+      "references": "Sections and decisions an item names",
+      "answers": "",
+      "revision": "",
+      "live": ""
+    }
+  ],
+  "glossary": {"file": "specification.md", "section": "Glossary", "term_column": "", "avoid_column": ""},
+  "project_rules": ["AGENTS.md", "CLAUDE.md"],
+  "sample_values": [],
+  "overview": "",
+  "diagram": "none",
+  "invocation": "",
+  "required_notes": [],
+  "avoid": [],
+  "negated_only": [],
+  "commit": "Only on explicit request."
+}

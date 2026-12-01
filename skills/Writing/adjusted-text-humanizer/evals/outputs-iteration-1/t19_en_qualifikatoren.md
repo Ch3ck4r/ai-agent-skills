@@ -1,0 +1,1 @@
+The wider tab may partly reduce the observed wobble. The records show that the maker folded three trial birds in 2032. The tab acts as a support rather than a decoration. The notes describe trials only.

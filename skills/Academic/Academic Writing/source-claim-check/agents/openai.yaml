@@ -1,0 +1,4 @@
+interface:
+  display_name: "Source Claim Check"
+  short_description: "Verify claims, quotations and cited source passages"
+  default_prompt: "Use $source-claim-check. Check the claims and page numbers in section 2 against these PDFs. List passages that need a narrower claim."
