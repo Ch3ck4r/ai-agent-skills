@@ -1,6 +1,6 @@
 ---
 name: build-project-map
-description: Create, update, or verify a portable PROJECT_MAP.md and PROJECT_INVENTORY.csv for a document collection, course, thesis, client engagement, archive or software project. Map a local folder, relevant cloud sources, or both, with their entry links and verified scope. Use for project orientation, file inventories, folder overviews, onboarding and map refreshes, including requests such as "map this folder", "is the map still current" or "Überblick über diesen Ordner". Use ordinary editing for a single document or an existing overview that only needs a pointer.
+description: Create, update, or verify a portable PROJECT_MAP.md and PROJECT_INVENTORY.csv for a document collection, course, thesis, client engagement, archive or software project. Map a local folder, relevant cloud sources, or both, with their entry links and verified scope. Use for project orientation, file inventories, folder overviews, onboarding and map refreshes, including requests such as "map this folder" or "is the map still current". Use ordinary editing for a single document or an existing overview that only needs a pointer.
 license: MIT
 ---
 
