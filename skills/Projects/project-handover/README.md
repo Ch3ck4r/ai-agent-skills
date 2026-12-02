@@ -1,6 +1,10 @@
+Parts of this README were generated with LLM-Agents
+
 # Project Handover
 
-Record an ongoing project so the next session can resume from a known revision. The handover points to the files and decisions that support each open action.
+Keep a versioned handover so a person or agent can resume the project in another session. Link outstanding work to the files and decisions it depends on.
+
+[Projects in the skill catalog](https://github.com/Ch3ck4r/ai-agent-skills#projects)
 
 ## What to provide
 
@@ -14,10 +18,50 @@ A versioned handover with the current state, next actions and evidence. The help
 
 > Update the handover after this work session. Preserve newer edits and link each open action to its supporting file.
 
-## Installation and reference
+## Requirements
 
-Download `project-handover.zip` from the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). For project-scoped installation, place the complete `project-handover/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. In Claude’s skill manager, upload the individual ZIP.
+The handover helper uses Python 3 and the standard library. The agent needs access to the project’s authoritative handover to save a new revision.
 
-[Workflow](SKILL.md) · [Handover helper](scripts/handover.py) · [MIT license](LICENSE)
+## Installation
 
-Parts of this README were generated with AI assistance.
+### Command line
+
+From the target project, run the command for your agent with a GitHub CLI version that includes `gh skill install`. To install across your projects, change `--scope project` to `--scope user`.
+
+**Codex**
+
+```sh
+gh skill install Ch3ck4r/ai-agent-skills "skills/Projects/project-handover" --pin 2026-12-02-p1 --agent codex --scope project
+```
+
+**Claude Code**
+
+```sh
+gh skill install Ch3ck4r/ai-agent-skills "skills/Projects/project-handover" --pin 2026-12-02-p1 --agent claude-code --scope project
+```
+
+### Install by prompt
+
+Paste the prompt for your agent into a local session with access to the project and GitHub.
+
+**Codex**
+
+> Download <https://github.com/Ch3ck4r/ai-agent-skills/releases/download/2026-12-02-p1/project-handover.zip> and install the complete `project-handover/` folder under `.agents/skills/` for this project. Ask before replacing an existing copy. Verify that `.agents/skills/project-handover/SKILL.md` exists and show its path.
+
+**Claude Code**
+
+> Download <https://github.com/Ch3ck4r/ai-agent-skills/releases/download/2026-12-02-p1/project-handover.zip> and install the complete `project-handover/` folder under `.claude/skills/` for this project. Ask before replacing an existing copy. Verify that `.claude/skills/project-handover/SKILL.md` exists and show its path.
+
+### Manual installation
+
+Download [project-handover.zip](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest/download/project-handover.zip) from the latest release. Upload it in Claude’s skill manager, or extract the complete `project-handover/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code.
+
+For CLI installation from an extracted folder, see the [repository installation guide](https://github.com/Ch3ck4r/ai-agent-skills#installation).
+
+## References
+
+[Workflow](SKILL.md) · [Handover helper](scripts/handover.py)
+
+## License
+
+[MIT license](LICENSE).

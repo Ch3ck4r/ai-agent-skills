@@ -1,6 +1,10 @@
+Parts of this README were generated with LLM-Agents
+
 # Build Project Map
 
-Inventory a project and identify where a new contributor should start. Record the sources covered, what was inspected and what could only be linked.
+Create a project map that a new contributor can use to find files and entry points. Update it as local files or linked cloud sources change, and record how much of each source was inspected.
+
+[Projects in the skill catalog](https://github.com/Ch3ck4r/ai-agent-skills#projects)
 
 ## What to provide
 
@@ -31,10 +35,50 @@ A check returns 0 for a complete match, 1 for a difference, 2 for an input error
 
 > Map this project folder and its linked documents. Show the entry points and explain which locations you could inspect.
 
-## Installation and reference
+## Requirements
 
-To install the current repository version, copy the complete `build-project-map/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. For a tagged version, the [release downloads](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest) include individual ZIPs for upload to a skill manager.
+The inventory helper uses Python 3. For a live cloud check, supply observations from an authorized listing. An offline check uses the saved inventory.
 
-[Workflow](SKILL.md) · [Map verification](references/verification.md) · [MIT license](LICENSE)
+## Installation
 
-Parts of this README were generated with AI assistance.
+### Command line
+
+From the target project, run the command for your agent with a GitHub CLI version that includes `gh skill install`. To install across your projects, change `--scope project` to `--scope user`.
+
+**Codex**
+
+```sh
+gh skill install Ch3ck4r/ai-agent-skills "skills/Projects/build-project-map" --pin 2026-12-02-p1 --agent codex --scope project
+```
+
+**Claude Code**
+
+```sh
+gh skill install Ch3ck4r/ai-agent-skills "skills/Projects/build-project-map" --pin 2026-12-02-p1 --agent claude-code --scope project
+```
+
+### Install by prompt
+
+Paste the prompt for your agent into a local session with access to the project and GitHub.
+
+**Codex**
+
+> Download <https://github.com/Ch3ck4r/ai-agent-skills/releases/download/2026-12-02-p1/build-project-map.zip> and install the complete `build-project-map/` folder under `.agents/skills/` for this project. Ask before replacing an existing copy. Verify that `.agents/skills/build-project-map/SKILL.md` exists and show its path.
+
+**Claude Code**
+
+> Download <https://github.com/Ch3ck4r/ai-agent-skills/releases/download/2026-12-02-p1/build-project-map.zip> and install the complete `build-project-map/` folder under `.claude/skills/` for this project. Ask before replacing an existing copy. Verify that `.claude/skills/build-project-map/SKILL.md` exists and show its path.
+
+### Manual installation
+
+Download [build-project-map.zip](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest/download/build-project-map.zip) from the latest release. Upload it in Claude’s skill manager, or extract the complete `build-project-map/` folder under `.agents/skills/` for Codex or `.claude/skills/` for Claude Code. To use the version on `main`, copy the complete skill folder from a checkout into the same location.
+
+For CLI installation from an extracted folder, see the [repository installation guide](https://github.com/Ch3ck4r/ai-agent-skills#installation).
+
+## References
+
+[Workflow](SKILL.md) · [Map verification](references/verification.md)
+
+## License
+
+[MIT license](LICENSE).
