@@ -46,7 +46,9 @@ from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
-import cloud_sources as cloud
+# The sibling module must load under `python -I` and from any working directory.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cloud_sources as cloud  # noqa: E402
 
 SCRIPT_VERSION = "3"
 

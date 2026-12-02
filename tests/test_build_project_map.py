@@ -179,6 +179,34 @@ class InventoryTest(unittest.TestCase):
         self.build(expected=2)
         self.assertEqual(self.csv.read_bytes(), original)
 
+    def test_isolated_interpreter_finds_the_sibling_module(self):
+        self.build()
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", str(INVENTORY), "hash", "--inventory", str(self.csv)],
+            cwd=self.work, capture_output=True, encoding="utf-8",
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(result.stdout, self.cli("hash", "--inventory", self.csv))
+
+    def signed(self, url):
+        self.observe("listed", self.today, ("a", "One"))
+        payload = json.loads(self.snapshot.read_text(encoding="utf-8"))
+        payload["sources"][0]["url"] = url
+        self.snapshot.write_text(json.dumps(payload), encoding="utf-8")
+
+    def test_signed_or_token_links_are_rejected(self):
+        for url in ("https://example.org/docs?X-Amz-Signature=abc&X-Amz-Credential=key",
+                    "https://example.org/docs?sv=2024&sig=abc",
+                    "https://example.org/docs#access_token=abc"):
+            self.signed(url)
+            self.build("--cloud", self.snapshot, expected=2)
+            self.assertFalse(self.csv.exists())
+
+    def test_stable_share_links_with_ordinary_parameters_are_kept(self):
+        self.signed("https://example.org/drive/folders/f-41?usp=sharing&e=Ab12")
+        self.build("--cloud", self.snapshot)
+        self.assertIn("usp=sharing", self.render_map())
+
 
 if __name__ == "__main__":
     unittest.main()

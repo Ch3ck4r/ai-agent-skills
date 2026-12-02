@@ -23,6 +23,7 @@ only to the extent that a separate provider observation confirms them.
    entry links when available.
    Omit a missing link and explain how to find the item in `coverage`. Keep
    session identifiers, signed download URLs and credentials out of both outputs.
+   The script rejects links with signature or token parameters.
 
 | Root verification | Evidence and treatment of previous entries |
 |---|---|

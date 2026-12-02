@@ -8,7 +8,7 @@ import re
 from collections import Counter
 from datetime import date, datetime, timezone
 from pathlib import Path
-from urllib.parse import quote, urlsplit
+from urllib.parse import parse_qsl, quote, urlsplit
 
 
 CLOUD_FIELDS = [
@@ -19,6 +19,17 @@ ROOT_STATES = {"reference", "metadata", "partial", "listed"}
 ITEM_STATES = {"reference", "metadata", "read"}
 START = "<!-- project-map:cloud-sources -->"
 END = "<!-- /project-map:cloud-sources -->"
+# Query or fragment parameters that make a link temporary or carry a secret.
+SIGNED_PARAMETERS = {"signature", "sig", "token", "access_token", "id_token", "refresh_token",
+                     "api_key", "apikey", "googleaccessid", "key-pair-id"}
+SIGNED_PREFIXES = ("x-amz-", "x-goog-")
+
+
+def signed_parameters(parsed):
+    names = {name for part in (parsed.query, parsed.fragment)
+             for name, _ in parse_qsl(part, keep_blank_values=True)}
+    return sorted(name for name in names
+                  if name.lower() in SIGNED_PARAMETERS or name.lower().startswith(SIGNED_PREFIXES))
 
 
 def identity(row):
@@ -62,6 +73,9 @@ def observation(data, source, provider, observed_on, *, is_root):
         parsed = urlsplit(url)
         if parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password:
             raise ValueError(f"{source}: use a stable HTTPS link without credentials")
+        signed = signed_parameters(parsed)
+        if signed:
+            raise ValueError(f"{source}: remove signed or session parameters from the link: {', '.join(signed)}")
     state = field(data, "verification", required=True)
     if state not in (ROOT_STATES if is_root else ITEM_STATES):
         raise ValueError(f"{source}: unknown verification value {state!r}")
