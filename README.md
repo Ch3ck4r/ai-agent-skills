@@ -1,6 +1,6 @@
 Parts of this README were generated with LLM-Agents
 
-# Agent Skills
+# Skills for AI Agents
 
 My personal workflows as platform-neutral Skills for Claude and Codex. Each Skill has its own instructions, examples and installation package (see links). 
 
@@ -42,6 +42,7 @@ My personal workflows as platform-neutral Skills for Claude and Codex. Each Skil
 | [Zotero Document Integration - Citation Manager](skills/Academic/Academic%20Writing/zotero-document-integration-citation-manager/README.md) | Reconcile document citations and inspect Zotero fields. |
 | [Academic Literature Review Support](skills/Academic/Academic%20Writing/academic-literature-review-support/README.md) | Plan a literature review and check academic drafts, manages multiple skills. |
 
+
 ## Installation
 
 ### Command line
@@ -68,15 +69,16 @@ gh skill install ./project-glossary --from-local --all --agent codex --scope pro
 
 Paste this into a local Codex or Claude Code session with access to the project and GitHub. Replace the example skill name to install a different skill. You can install it either only within the scope of the current project ("Install..for this project") or globally ("Install..with user scope"). 
 
-# Codex / ChatGPT: 
+#### Codex / ChatGPT: 
 > Install the `project-glossary` skill from https://github.com/Ch3ck4r/ai-agent-skills at release `2026-12-02-p1`. Download the matching individual ZIP from that release and extract the complete skill folder, including its supporting files, into `.agents/skills/`. Ask before replacing an existing copy. Verify that the installed folder contains `SKILL.md` and show me its path.
 
-# # Claude (Code): 
+#### Claude (Code): 
 > Install the `project-glossary` skill from https://github.com/Ch3ck4r/ai-agent-skills at release `2026-12-02-p1` for this project. Download the matching individual ZIP from that release and extract the complete skill folder, including its supporting files, into  `.claude/skills/`. Ask before replacing an existing copy. Verify that the installed folder contains `SKILL.md` and show me its path.
 
 ### Manual installation
 
 Download a single ZIP from the [latest release](https://github.com/Ch3ck4r/ai-agent-skills/releases/latest). Upload it in Claude’s skill manager, or extract its one skill folder under `.claude/skills/` for Claude Code or `.agents/skills/` for Codex. When copying from this repository, copy the folder containing `SKILL.md`. The individual READMEs describe inputs, examples and dependencies.
+
 
 ## License
 
